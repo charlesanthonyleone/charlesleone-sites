@@ -1,0 +1,7 @@
+/* v11: Qualor v10 fix. Loaded after v10.css. */
+
+/* ---------- HerOwnHouse hero on phones/tablets: the phone moves right onto the browser's right edge / candy-cane pillar and is scaled to fit,
+   so the "Her Own House" headline reads fully while the whole phone stays inside the viewport ---------- */
+@media (max-width:900px){
+  .p-hero.pk-herownhouse .p-devices .phone{right:-0.8%!important;width:22.2vw}
+}
