@@ -175,10 +175,10 @@
   /* ---------- lazy videos: play only when visible ---------- */
   // load a clip once its section is within about a screen; small screens get the small encode; play only while visible
   const pickSrc = v => (innerWidth <= 900 && v.dataset.srcSm) || v.dataset.src;
-  const vload = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const v = e.target; if (!v.getAttribute('src') && v.dataset.src) { v.preload = 'auto'; v.src = pickSrc(v); } vload.unobserve(v); } }), { rootMargin: '100% 0px 100% 0px' });
+  const vload = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const v = e.target; if (!v.getAttribute('src') && v.dataset.src) { v.preload = 'auto'; vshare(v, pickSrc(v)); } vload.unobserve(v); } }), { rootMargin: '100% 0px 100% 0px' });
   const vio = new IntersectionObserver(es => es.forEach(e => {
     const v = e.target;
-    if (e.isIntersecting) { if (!v.getAttribute('src') && v.dataset.src) v.src = pickSrc(v); if (!reduce) v.play().catch(() => {}); }
+    if (e.isIntersecting) { if (!v.getAttribute('src') && v.dataset.src) vshare(v, pickSrc(v)); if (!reduce) v.play().catch(() => {}); }
     else v.pause();
   }), { threshold: .2 });
   const startLazy = () => $$('video[data-lazy]').forEach(v => vload.observe(v));
@@ -194,7 +194,7 @@
       cards.forEach((c, i) => {
         const pos = (i - front + cards.length) % cards.length; c.dataset.pos = pos;
         const v = $('video', c);
-        if (v) { if (pos === 0 && heroVis && !reduce) { if (!v.src) v.src = v.dataset.src; v.currentTime = 0; v.play().catch(() => {}); } else v.pause(); }
+        if (v) { if (pos === 0 && heroVis && !reduce) { if (!v.getAttribute('src')) vshare(v, v.dataset.src); v.currentTime = 0; v.play().catch(() => {}); } else v.pause(); }
       });
       dots.forEach((b, i) => { b.classList.toggle('on', i === front); b.setAttribute('aria-pressed', i === front); });
     };

@@ -15,7 +15,7 @@
     function srcOf(v) { return (mob() && v.dataset.srcSm) || v.dataset.src; }
     function show(i, user) {
       var prev = cur; cur = i; var v = vids[i], tok = (show._k = (show._k || 0) + 1);
-      if (v && !v.getAttribute('src')) v.src = srcOf(v);
+      if (v && !v.getAttribute('src')) vshare(v, srcOf(v));
       /* swap only once the incoming clip has a frame, so the URL pill and the picture always change together */
       var go = function () { if (tok !== show._k) return; swap(i, prev); };
       if (!v || v.readyState >= 2 || reduce) go();
@@ -35,7 +35,7 @@
       /* the address changes as the incoming page crosses the middle of the frame */
       clearTimeout(swap._h); swap._h = setTimeout(function () { if (host) host.textContent = tabs[i].dataset.host; if (live) live.href = tabs[i].dataset.url; }, i === prev ? 0 : 480);
       /* warm the next clip only once this one is playing, so the first screen loads one video */
-      var nx = vids[(i + 1) % vids.length]; if (nx && !reduce) setTimeout(function () { if (!nx.getAttribute('src')) { nx.preload = 'auto'; nx.src = srcOf(nx); } }, 3500);
+      var nx = vids[(i + 1) % vids.length]; if (nx && !reduce) setTimeout(function () { if (!nx.getAttribute('src')) { nx.preload = 'auto'; vshare(nx, srcOf(nx)); } }, 3500);
     }
     function schedule() { clearTimeout(timer); if (!reduce && vis) timer = setTimeout(function () { show((cur + 1) % tabs.length); }, DUR); }
     tabs.forEach(function (b, k) { b.addEventListener('click', function () { show(k, true); }); });
