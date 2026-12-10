@@ -16,7 +16,7 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:20px 6
 .logo{font-family:"Fraunces",serif;font-size:24px}
 .logo small{display:block;font-family:"Instrument Sans";font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--crust)}
 nav ul{display:flex;gap:28px;list-style:none;font-size:15px}
-nav ul a{text-decoration:none}
+nav ul a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;min-width:44px;justify-content:center}
 .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:5vw;align-items:center;padding:80px 6vw 90px;position:relative;overflow:hidden}
 .open{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--sage);margin-bottom:22px}
 .open i{width:9px;height:9px;border-radius:50%;background:#4f9a4a;box-shadow:0 0 0 4px rgba(79,154,74,.18)}
@@ -27,11 +27,15 @@ nav ul a{text-decoration:none}
 .b.o{background:transparent;color:var(--ox);box-shadow:inset 0 0 0 1.5px var(--ox)}
 .loaf{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:center}
 .loaf svg{width:100%;height:100%}
-.ring{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 55%,#f0d6a3 0%,#e7c07a 45%,transparent 70%)}
+.loaf-note{position:absolute;right:4%;bottom:6%;font-family:'Fraunces',serif;font-style:italic;font-size:18px;color:var(--crust);background:var(--cream);padding:8px 14px;box-shadow:0 10px 30px -12px rgba(58,22,16,.5);transform:rotate(-4deg)}
 .special{background:var(--wheat);color:var(--ox);padding:22px 6vw;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 .special b{font-family:"Fraunces",serif;font-weight:400;font-size:28px}
 section{padding:90px 6vw}
 .menu h2,.visit h2{font-size:clamp(40px,5vw,72px);color:var(--ox)}
+.menu-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;border-bottom:2px solid var(--ox);padding-bottom:22px}
+.menu-head p{font-family:"Fraunces",serif;font-style:italic;font-size:20px;color:var(--crust);max-width:20em}
+.cat{position:relative}
+.menu{background:linear-gradient(180deg,#f7efe1,#f3e8d5)}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px 70px;margin-top:46px}
 .cat{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--crust);margin-bottom:8px;grid-column:1/-1;border-bottom:1px solid rgba(36,20,14,.2);padding-bottom:10px;margin-top:20px}
 .item{display:flex;align-items:baseline;gap:10px}
@@ -45,7 +49,8 @@ section{padding:90px 6vw}
 .hours li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(245,236,220,.18)}
 .hours li.today{color:var(--wheat);font-weight:600}
 .map{background:repeating-linear-gradient(0deg,transparent 0 38px,rgba(245,236,220,.08) 38px 39px),repeating-linear-gradient(90deg,transparent 0 38px,rgba(245,236,220,.08) 38px 39px),#4a1f16;min-height:320px;position:relative}
-.map::after{content:"";position:absolute;left:50%;top:46%;width:22px;height:22px;background:var(--wheat);border-radius:50% 50% 50% 0;transform:translate(-50%,-50%) rotate(-45deg);box-shadow:0 0 0 8px rgba(217,165,74,.25)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .pin{position:absolute;left:52%;top:44%;width:26px;height:26px;background:var(--wheat);border-radius:50% 50% 50% 0;transform:translate(-50%,-100%) rotate(-45deg);box-shadow:0 0 0 8px rgba(217,165,74,.25)}
 .map span{position:absolute;left:20px;bottom:16px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
 footer{padding:40px 6vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;color:#6a5245}
 @media(max-width:800px){nav ul{display:none}.hero,.visit{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.loaf{max-width:320px}}
@@ -61,19 +66,37 @@ footer{padding:40px 6vw;display:flex;justify-content:space-between;flex-wrap:wra
     <p>Sourdough, cinnamon knots and strong coffee, baked every morning before the doors open.</p>
     <div class="acts"><a class="b" href="#visit">Call to order</a><a class="b o" href="#visit">Get directions</a></div>
   </div>
-  <div class="loaf" aria-hidden="true"><div class="ring"></div>
-    <svg viewBox="0 0 400 400" fill="none" stroke="#7a3b1d" stroke-width="2.2" stroke-linecap="round">
-      <ellipse cx="200" cy="230" rx="150" ry="92" fill="#c98a43" stroke="#7a3b1d"/>
-      <path d="M58 236c10 40 70 76 142 76s132-36 142-76" stroke="#5a2a14"/>
-      <path d="M120 190c30-30 70-36 96-22" stroke="#f5e1b8" stroke-width="5"/>
-      <path d="M150 230c34-34 80-40 110-24" stroke="#f5e1b8" stroke-width="5"/>
-      <path d="M190 270c30-28 66-32 90-20" stroke="#f5e1b8" stroke-width="5"/>
-      <g stroke="#d9a54a" stroke-width="2"><path d="M300 70l-26 70"/><path d="M290 84l-16 6M296 98l-18 6M302 112l-18 6M284 80l4 14M290 94l4 14M282 108l2 14"/></g>
-    </svg></div>
+  <div class="loaf" aria-hidden="true">
+    <svg viewBox="0 0 520 520">
+      <defs>
+        <radialGradient id="crust" cx="42%" cy="34%" r="70%"><stop offset="0" stop-color="#e6ad5e"/><stop offset=".55" stop-color="#c07a36"/><stop offset="1" stop-color="#7d4419"/></radialGradient>
+        <radialGradient id="board" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#efe0c6"/><stop offset="1" stop-color="#dcc6a3"/></radialGradient>
+        <linearGradient id="score" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8e6bf"/><stop offset="1" stop-color="#e9c98c"/></linearGradient>
+      </defs>
+      <circle cx="260" cy="270" r="236" fill="url(#board)"/>
+      <circle cx="260" cy="270" r="236" fill="none" stroke="#b99a6c" stroke-width="2" stroke-dasharray="3 9"/>
+      <ellipse cx="262" cy="330" rx="190" ry="34" fill="#5a2c12" opacity=".22"/>
+      <path d="M70 300c0-96 80-168 192-168s190 70 190 166c0 44-40 70-190 70S70 344 70 300z" fill="url(#crust)" stroke="#5e2f12" stroke-width="3"/>
+      <path d="M74 306c30 40 100 62 188 62s158-22 188-62" fill="none" stroke="#f1d39a" stroke-width="5" opacity=".55"/>
+      <g fill="url(#score)" stroke="#6a3414" stroke-width="2">
+        <path d="M128 262c40-52 96-70 150-52-44 10-92 34-126 74-10-6-18-14-24-22z"/>
+        <path d="M196 300c44-56 110-80 172-62-52 12-108 40-146 86-12-6-20-14-26-24z"/>
+        <path d="M276 326c40-44 92-64 142-52-42 12-86 34-116 70-12-4-20-10-26-18z"/>
+      </g>
+      <g fill="#f6e7c8" opacity=".8"><circle cx="150" cy="300" r="2.4"/><circle cx="176" cy="322" r="2"/><circle cx="340" cy="318" r="2.2"/><circle cx="372" cy="296" r="2"/><circle cx="236" cy="186" r="2"/><circle cx="300" cy="176" r="2.4"/></g>
+      <g transform="translate(372 70) rotate(18)" stroke="#b8862f" stroke-width="3" fill="none" stroke-linecap="round">
+        <path d="M0 120C0 60 6 20 10 0"/>
+        <path d="M10 22c-12-4-22-14-24-28 14 2 22 12 24 28zM10 22c12-4 22-14 24-28-14 2-22 12-24 28z" fill="#d9a54a"/>
+        <path d="M8 46c-12-4-22-14-24-28 14 2 22 12 24 28zM8 46c12-4 22-14 24-28-14 2-22 12-24 28z" fill="#d9a54a"/>
+        <path d="M6 70c-12-4-22-14-24-28 14 2 22 12 24 28zM6 70c12-4 22-14 24-28-14 2-22 12-24 28z" fill="#d9a54a"/>
+      </g>
+    </svg>
+    <p class="loaf-note">Baked at 4 am · sold by 3 pm</p>
+  </div>
 </header>
 <div class="special"><b>This week: pumpkin loaf is back.</b><span>Saturdays only, until it's gone.</span></div>
 <section class="menu" id="menu">
-  <h2>Today's bake</h2>
+  <div class="menu-head"><h2>Today's bake</h2><p>Out of the oven from 7 am. When a tray is gone, it's gone.</p></div>
   <div class="cols">
     <p class="cat">Bread</p>
     <div><div class="item"><h3>Country sourdough</h3><span class="dots"></span><span class="p">$9</span></div><p class="desc">48-hour ferment, dark crust.</p></div>
@@ -90,7 +113,11 @@ footer{padding:40px 6vw;display:flex;justify-content:space-between;flex-wrap:wra
   <div><h2>Come by.</h2>
     <ul class="hours" id="hours"><li><span>Monday</span><span>Closed</span></li><li><span>Tue – Fri</span><span>7 am – 3 pm</span></li><li><span>Saturday</span><span>7 am – 2 pm</span></li><li><span>Sunday</span><span>8 am – 1 pm</span></li></ul>
   </div>
-  <div class="map"><span>Map goes here · example only</span></div>
+  <div class="map"><svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g stroke="#f5ecdc" stroke-opacity=".16" stroke-width="10" fill="none"><path d="M-20 120L620 90"/><path d="M-20 300L620 330"/><path d="M140 -20L170 440"/><path d="M420 -20L400 440"/></g>
+        <g stroke="#f5ecdc" stroke-opacity=".08" stroke-width="3" fill="none"><path d="M-20 200L620 210"/><path d="M280 -20L290 440"/><path d="M540 -20L520 440"/></g>
+        <path d="M-20 380C120 340 220 420 360 370S540 330 620 360" stroke="#d9a54a" stroke-opacity=".35" stroke-width="26" fill="none"/>
+      </svg><i class="pin"></i><span>Example map · not a real address</span></div>
 </section>
 <footer><span>Hearth &amp; Hay Bakehouse · example mock-up</span><span>Site by Charles Leone</span></footer>
 <script src="watermark.js" data-label="PREVIEW — Charles Leone" data-badge="Mock-up by Charles Leone · Not for publication"></script>

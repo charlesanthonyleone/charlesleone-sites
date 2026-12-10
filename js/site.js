@@ -39,9 +39,14 @@
 
   /* ---------- header, menu, sticky CTA ---------- */
   const bar = $('.bar');
+  const STICKY_ZONES = $$('.hero-actions, .offer, .cta-band, .foot');
   const onScroll = () => {
     bar && bar.classList.toggle('solid', scrollY > 30);
     root.classList.toggle('show-sticky', scrollY > innerHeight * .75 && !root.classList.contains('no-sticky'));
+    // hide the sticky bar while an in-page CTA (hero, offer, CTA band) or the footer is on screen
+    let covered = false;
+    for (const z of STICKY_ZONES) { const r = z.getBoundingClientRect(); if (r.top < innerHeight - 30 && r.bottom > innerHeight * .55) { covered = true; break; } }
+    root.classList.toggle('sticky-hide', covered);
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
   const mb = $('.menu-btn'), menu = $('#menu');
@@ -122,12 +127,15 @@
       }
     };
     const loop = now => {
-      if (vis && now - last > (small() ? 50 : 33)) { boost = Math.max(boost * .9, scrollVel * .0009); scrollVel *= .85; t += o.speed + boost; draw(); last = now; }
+      if (!vis) { cRunning = false; return; } // stop scheduling while off screen; the observer restarts it
+      if (now - last > (small() ? 50 : 33)) { boost = Math.max(boost * .9, scrollVel * .0009); scrollVel *= .85; t += o.speed + boost; draw(); last = now; }
       requestAnimationFrame(loop);
     };
+    let cRunning = false;
+    const cStart = () => { if (!cRunning && !reduce) { cRunning = true; requestAnimationFrame(loop); } };
     size(); addEventListener('resize', () => { size(); draw(); });
-    new IntersectionObserver(es => vis = es[0].isIntersecting).observe(canvas);
-    draw(); if (!reduce) requestAnimationFrame(loop);
+    new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) cStart(); }).observe(canvas);
+    draw(); cStart();
   }
   $$('canvas.field').forEach(c => contour(c, { scale: .0022, speed: .003, color: 'rgba(216,178,106,.15)', hi: 'rgba(216,178,106,.42)' }));
   $$('.river path').forEach(p => p.style.setProperty('--len', Math.ceil(p.getTotalLength())));
@@ -152,10 +160,12 @@
       }
       ctx.shadowBlur = 0;
     };
-    const loop = () => { if (vis) frame(); requestAnimationFrame(loop); };
+    const loop = () => { if (!vis) { pRunning = false; return; } frame(); requestAnimationFrame(loop); };
+    let pRunning = false;
+    const pStart = () => { if (!pRunning && !reduce) { pRunning = true; requestAnimationFrame(loop); } };
     size(); addEventListener('resize', size);
-    new IntersectionObserver(es => vis = es[0].isIntersecting).observe(canvas);
-    frame(); if (!reduce) requestAnimationFrame(loop);
+    new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) pStart(); }).observe(canvas);
+    frame(); pStart();
   }
   $$('canvas[data-particles]').forEach(c => particles(c, c.dataset.particles));
 
@@ -250,12 +260,21 @@
   if (fl && fine) {
     const vids = $$('video', fl); let fx = 0, fy = 0, cx = 0, cy = 0, on = false;
     $$('.windex a').forEach(a => {
-      a.addEventListener('pointerenter', () => { on = true; fl.classList.add('on'); vids.forEach(v => { const m = v.dataset.key === a.dataset.key; v.classList.toggle('on', m); if (m) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); }); });
+      a.addEventListener('pointerenter', () => { on = true; fl.classList.add('on'); startFollow(); vids.forEach(v => { const m = v.dataset.key === a.dataset.key; v.classList.toggle('on', m); if (m) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); }); });
       a.addEventListener('pointerleave', () => { on = false; fl.classList.remove('on'); });
     });
-    addEventListener('pointermove', e => { fx = e.clientX; fy = e.clientY; }, { passive: true });
-    const follow = () => { cx += (fx - cx) * .14; cy += (fy - cy) * .14; fl.style.left = cx + 'px'; fl.style.top = cy + 'px'; requestAnimationFrame(follow); };
-    if (!reduce) follow();
+    addEventListener('pointermove', e => { fx = e.clientX; fy = e.clientY; if (on) startFollow(); }, { passive: true });
+    // park the preview on the right side of the screen, level with the cursor, so it never covers the project name
+    const follow = () => {
+      const w = fl.offsetWidth, h = fl.offsetHeight;
+      const tx = innerWidth - w - Math.max(40, innerWidth * .05), ty = clamp(fy - h / 2, 90, innerHeight - h - 30);
+      cx += (tx - cx) * .12; cy += (ty - cy) * .12;
+      fl.style.left = cx + 'px'; fl.style.top = cy + 'px';
+      if (on || Math.abs(tx - cx) + Math.abs(ty - cy) > .5) requestAnimationFrame(follow); else floatRunning = false;
+    };
+    let floatRunning = false;
+    const startFollow = () => { if (!floatRunning && !reduce) { floatRunning = true; requestAnimationFrame(follow); } };
+    startFollow();
   }
 
   /* ---------- how it works: scroll-scrubbed build ---------- */
@@ -269,14 +288,22 @@
       bars.forEach((b, i) => b.style.setProperty('--f', clamp(seg - i)));
       // 0: email arrives  1: mock-up assembles  2: watermark sweeps  3: watermark lifts, live
       dev.style.setProperty('--mc', idx === 0 ? 0 : clamp((seg - 1) * 3));
-      const build = clamp(seg - 1); covers.forEach((c, i) => c.classList.toggle('gone', build > (i + .5) / (covers.length + 1)));
-      dev.style.setProperty('--scroll', (clamp((seg - 1.3) / 1.9) * 100).toFixed(2));
+      // step 2: the bakery assembles section by section (nav + hero, promo strip, today's bake, hours & visit, footer)
+      const build = idx === 0 ? 0 : clamp(seg - 1);
+      const stops = [0, .356, .396, .728, .954, 1];
+      let built = 1;
+      if (build < 1) { const k = build * (stops.length - 1), j = Math.floor(k), f = k - j; built = stops[j] + (stops[j + 1] - stops[j]) * (f < .72 ? f / .72 : 1); }
+      dev.style.setProperty('--built', built.toFixed(4));
+      const pg = clamp((seg - 1.25) / 1.75);
+      dev.style.setProperty('--scroll', (pg * 100).toFixed(2));
+      dev.style.setProperty('--built', (built + (1 - built) * pg).toFixed(4));
       dev.style.setProperty('--wm', clamp((seg - 2) * 1.6));
       dev.style.setProperty('--wmb', seg > 2.3 && seg < 3.2 ? 1 : 0);
       dev.style.setProperty('--wmo', 1 - clamp((seg - 3.1) * 3));
       const live = seg > 3.35; url.classList.toggle('live', live);
       urlT.textContent = live ? 'yourbakery.com' : (seg > 1 ? 'Private preview link' : 'New message');
       dev.style.setProperty('--ls', live ? 1 : 0);
+      const ex = clamp((p - .88) / .06).toFixed(3); const pull = clamp((p - .935) / .05).toFixed(3); dev.style.setProperty('--exit', ex); scrub.style.setProperty('--exit', ex); scrub.style.setProperty('--pull', pull);
     };
     if (reduce) apply(.999);
     else { const f = () => { const r = scrub.getBoundingClientRect(); apply(clamp(-r.top / (r.height - innerHeight), 0, .999)); }; addEventListener('scroll', () => requestAnimationFrame(f), { passive: true }); f(); }
@@ -294,7 +321,7 @@
       name.textContent = p.name;
       const to = yearly ? p.yr : p.mo; amt.dataset.count = to; per.textContent = yearly ? 'per year, billed yearly (two months free)' : 'per month, month to month';
       countUp(amt);
-      feats.forEach(li => { const v = p.f[li.dataset.k]; li.querySelector('b').textContent = v || '—'; li.classList.toggle('off', !v); });
+      feats.forEach(li => { const v = p.f[li.dataset.k]; li.querySelector('b').textContent = v || 'Not included'; li.classList.toggle('off', !v); });
       $$('.plan-tab .pp', care).forEach((el, i) => el.textContent = '$' + (yearly ? plans[i].yr.toLocaleString('en-US') + '/yr' : plans[i].mo + '/mo'));
     };
     tabs.forEach((t, i) => t.addEventListener('click', () => { plan = i; render(); }));
@@ -324,4 +351,50 @@
   }
   // If no email is set, the photo note must not promise an email that opens.
   if (!MAIL_OK) { const n = $('.fnote'); if (n) n.textContent = 'Have photos or a logo? Keep them handy. You\'ll be able to send them along once inquiries open.'; }
+
+  /* ---------- project pages: scroll-driven device sequence ---------- */
+  const seqs = $$('[data-seq]');
+  if (seqs.length) {
+    const e = t => 1 - Math.pow(1 - t, 3);
+    const seg = (p, a, b) => clamp((p - a) / (b - a));
+    const seqFrame = () => {
+      for (const q of seqs) {
+        const r = q.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) continue;
+        const p = clamp(-r.top / (r.height - innerHeight));
+        const desk = $('.seq-desk', q), ph = $('.seq-phone', q), d1 = $('.d1', q), d2 = $('.d2', q);
+        const a = e(seg(p, .12, .45)), b = e(seg(p, .5, .85));
+        // desktop recedes as the phone advances
+        desk.style.transform = `translate3d(${-a * 10}%,${-a * 4}%,${-a * 380}px) rotateY(${a * 16}deg) scale(${1 - a * .12})`;
+        desk.style.filter = `brightness(${1 - a * .45})`;
+        const mob = innerWidth <= 900;
+        ph.style.opacity = a; ph.style.transform = `translate3d(${(1 - a) * 40}%,${(1 - a) * 30}%,${a * 120}px) rotate(${(1 - a) * 10 - b * 4}deg) scale(${mob ? .85 + a * .15 - b * .08 : .8 + a * .2 - b * .12})`;
+        desk.style.opacity = 1 - b * .35;
+        d1.style.opacity = b; d1.style.transform = `translate3d(${(1 - b) * -30}%,${(1 - b) * -20}%,0) rotate(${-3 + b * 1}deg) scale(${.85 + b * .15})`;
+        d2.style.opacity = b; d2.style.transform = `translate3d(${(1 - b) * 30}%,${(1 - b) * 25}%,0) rotate(${3 - b * 1}deg) scale(${.85 + b * .15})`;
+        const caps = $$('.seq-caps li', q), idx = p < .3 ? 0 : p < .62 ? 1 : 2;
+        caps.forEach((c, i) => c.classList.toggle('on', i === idx));
+      }
+    };
+    if (reduce) { seqs.forEach(q => q.style.height = 'auto'); }
+    let sq = false; addEventListener('scroll', () => { if (!sq) { sq = true; requestAnimationFrame(() => { seqFrame(); sq = false; }); } }, { passive: true }); seqFrame();
+  }
+
+
+  /* ---------- more work: scroll-driven horizontal reel ---------- */
+  const reels = $$('[data-reel]');
+  if (reels.length) {
+    const reelFrame = () => {
+      for (const r of reels) {
+        if (reduce || small()) continue;
+        const rect = r.getBoundingClientRect(); if (rect.bottom < 0 || rect.top > innerHeight) continue;
+        const p = clamp(-rect.top / (r.offsetHeight - innerHeight));
+        const track = $('.strip', r);
+        const dist = Math.max(0, track.scrollWidth - innerWidth);
+        track.style.transform = `translate3d(${(-p * dist).toFixed(1)}px,0,0)`;
+        const bar = $('.reel-bar i', r); if (bar) bar.style.transform = `scaleX(${(.12 + .88 * p).toFixed(3)})`;
+      }
+    };
+    let rq = false; addEventListener('scroll', () => { if (!rq) { rq = true; requestAnimationFrame(() => { reelFrame(); rq = false; }); } }, { passive: true });
+    addEventListener('resize', reelFrame); reelFrame();
+  }
 })();
