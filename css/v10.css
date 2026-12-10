@@ -1,0 +1,12 @@
+/* v10: Qualor v9 fixes. Loaded after v9.css. */
+
+/* ---------- 2. HerOwnHouse hero: the hero snow canvas was stuck at its 300x150 default, a clump over the logo; stretch it over the scene ---------- */
+.w-hoh .snow{width:100%;height:100%}
+
+/* ---------- 1. mobile project heroes: room between the title and the lede (all project heroes) ---------- */
+@media (max-width:900px){ .p-hero .copy h1 + .w-line{margin-top:12px} }
+
+/* ---------- 2. HerOwnHouse hero: the phone sits on the browser's right edge / candy-cane pillar, clear of the "Her Own House" headline ---------- */
+@media (min-width:901px){
+  .p-hero.pk-herownhouse .p-devices .phone{right:-4%!important}
+}
