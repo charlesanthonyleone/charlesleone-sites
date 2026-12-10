@@ -84,3 +84,20 @@
 }
 .shards polygon{fill:rgba(201,166,255,.075);stroke:rgba(214,190,255,.6)}
 .motif-glass i{border-color:rgba(214,190,255,.5)!important}
+
+/* ---------- 3. Start: the live mock-up is pinned beside the first fields ---------- */
+@media (min-width:1200px){
+  .wrap.start{grid-template-columns:minmax(0,.78fr) minmax(0,1.02fr) minmax(0,.86fr);column-gap:clamp(32px,3.6vw,64px)}
+  .start .sform{grid-column:2;grid-row:1}
+  .start .fmock-col{grid-column:3;grid-row:1;align-self:start;position:sticky;top:116px}
+  .start .fmock{margin-top:0;max-width:none}
+  .start h1{font-size:clamp(46px,5vw,84px)}
+}
+@media (min-width:901px) and (max-width:1199px){
+  .start .intro{grid-column:1;grid-row:1}
+  .start .sform{grid-column:2;grid-row:1 / span 2}
+  .start .fmock-col{grid-column:1;grid-row:2;align-self:start;position:sticky;top:110px}
+  .start .fmock{margin-top:0;max-width:none}
+}
+@media (max-width:900px){ .start .fmock-col{order:3} .start .sform{order:2} }
+.fm-btn{background:#d9cdb8;color:#4a4034}

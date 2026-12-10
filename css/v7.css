@@ -99,13 +99,13 @@
 .fm-host{margin-left:10px;font-size:11px;color:#6b6152;background:#f6f1e7;border-radius:4px;padding:3px 10px;flex:1;max-width:220px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .fm-page{padding:18px 20px 22px;color:#2a241c;font-family:var(--sans)}
 .fm-nav{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #e2d9c8}
-.fm-logo{font-family:var(--serif);font-size:15px;color:#2a241c;opacity:.35;transition:opacity .5s}
+.fm-logo{font-family:var(--serif);font-size:15px;color:#2a241c;opacity:.55;transition:opacity .5s}
 .fm-links{display:flex;gap:8px}.fm-links s{display:block;width:30px;height:5px;border-radius:3px;background:#d9cfbd}
 .fm-hero{display:grid;grid-template-columns:.9fr 1.1fr;gap:16px;align-items:center;padding-top:18px}
 .fm-art{width:100%;height:auto}
 .fm-art .la{stroke:#b5562e;stroke-width:2;stroke-dasharray:1;stroke-dashoffset:calc(1 - min(1, var(--fill,0) * 2.5));transition:stroke-dashoffset 1s var(--ease)}
 .fm-copy{display:flex;flex-direction:column;gap:9px;min-width:0}
-.fm-h{font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.1;opacity:.3;transition:opacity .5s;overflow-wrap:anywhere}
+.fm-h{font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.1;opacity:.55;transition:opacity .5s;overflow-wrap:anywhere}
 .fm-t{font-size:12px;line-height:1.45;color:#5b5145;overflow-wrap:anywhere}
 .fm-t s,.fm-rows s{display:block;height:6px;border-radius:3px;background:#e2d9c8;margin:5px 0}.fm-t s:last-child{width:70%}
 .fm-btn{align-self:flex-start;font-size:11px;padding:7px 12px;border-radius:5px;background:#e2d9c8;color:#8a7f6e;transition:background .5s,color .5s;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -120,7 +120,7 @@
 @media (max-width:900px){
   .start .intro{display:contents}
   .start .intro>*{grid-column:1}
-  .start .fmock{order:3;margin:10px 0 40px;max-width:none}
+  .start .fmock{margin:10px 0 40px;max-width:none}
   .fm-env{right:4px;bottom:-40px;width:78px}.fm-ready{right:96px;bottom:-30px}
 }
 .next7{background:#f4ede1;color:#231d16;padding:clamp(70px,9vw,130px) 0 clamp(80px,10vw,140px);position:relative;z-index:2}
