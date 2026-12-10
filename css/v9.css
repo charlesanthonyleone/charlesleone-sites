@@ -60,3 +60,9 @@
   .start .fm-rows,.start .fm-env{display:none}
   .start .fm-ready{right:var(--pad);bottom:-24px;top:auto}
 }
+
+/* ---------- 404: the Fayetteville skyline draws along the bottom, the globe stands on it ---------- */
+.nf404 .nf-strip{display:block;position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;z-index:0;opacity:.85}
+.nf404 .globe404{bottom:5vh;width:clamp(220px,22vw,330px)}
+.nf404{padding-bottom:calc(9vw + 20px)}
+@media (max-width:900px){ .nf404 .nf-strip{left:-40%;width:200%;max-width:none} .nf404 .globe404{bottom:auto} .nf404{padding-bottom:110px} }
