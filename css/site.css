@@ -711,3 +711,17 @@ html{overflow-x:clip}
 }
 .nav a{min-width:44px;justify-content:center}
 @media (max-width:900px){ .reel .strip li{flex-basis:84vw} .reel .mname{font-size:34px} }
+/* ---------- v3 #2 polish: mobile details phase — d1 on top, d2 lower-left, phone lower-right, no overlaps ---------- */
+@media (max-width:900px){
+  .seq-det.d1{left:0;top:0;width:78%}
+  .seq-det.d2{left:0;right:auto;top:auto;bottom:0;width:54%}
+  .seq-phone{width:40%;right:0;top:auto;bottom:0}
+}
+@media (max-width:900px){
+  .seq-desk figcaption{white-space:normal;line-height:1.6}
+  .seq-desk figcaption span{display:block;white-space:nowrap}
+}
+@media (max-width:900px){ .seq-desk figcaption{opacity:calc(1 - var(--b,0))} }
+/* ---------- v3 #12: footer links 44px tap targets ---------- */
+footer li a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+@media (max-width:900px){ .seq-desk figcaption{opacity:calc(1 - var(--b,0) * 1.4)} }

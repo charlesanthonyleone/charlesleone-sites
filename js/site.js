@@ -366,9 +366,9 @@
         // desktop recedes as the phone advances
         desk.style.transform = `translate3d(${-a * 10}%,${-a * 4}%,${-a * 380}px) rotateY(${a * 16}deg) scale(${1 - a * .12})`;
         desk.style.filter = `brightness(${1 - a * .45})`;
-        const mob = innerWidth <= 900;
+        const mob = innerWidth <= 900; q.style.setProperty('--b', b.toFixed(3));
         ph.style.opacity = a; ph.style.transform = `translate3d(${(1 - a) * 40}%,${(1 - a) * 30}%,${a * 120}px) rotate(${(1 - a) * 10 - b * 4}deg) scale(${mob ? .85 + a * .15 - b * .08 : .8 + a * .2 - b * .12})`;
-        desk.style.opacity = 1 - b * .35;
+        desk.style.opacity = 1 - b * (mob ? 1 : .35);
         d1.style.opacity = b; d1.style.transform = `translate3d(${(1 - b) * -30}%,${(1 - b) * -20}%,0) rotate(${-3 + b * 1}deg) scale(${.85 + b * .15})`;
         d2.style.opacity = b; d2.style.transform = `translate3d(${(1 - b) * 30}%,${(1 - b) * 25}%,0) rotate(${3 - b * 1}deg) scale(${.85 + b * .15})`;
         const caps = $$('.seq-caps li', q), idx = p < .3 ? 0 : p < .62 ? 1 : 2;
