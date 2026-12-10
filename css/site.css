@@ -165,7 +165,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.015em;line-he
 
 /* ---------- staged worlds ---------- */
 .world{position:relative;height:160vh;border-top:1px solid var(--line)}
-.world-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center}
+.world-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:visible;display:flex;align-items:center}
 .world-bg{position:absolute;inset:-8% -4%;will-change:transform}
 .world-bg img{width:100%;height:100%;object-fit:cover}
 .world-shade{position:absolute;inset:0}
@@ -757,3 +757,63 @@ footer li a{display:inline-flex;align-items:center;min-height:44px;min-width:44p
   .deal{grid-template-columns:1fr;gap:6px}
 }
 .fromlbl{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+
+/* ---------- Living night scene (fixed WebGL backdrop) ---------- */
+html{background:#04060d}
+body{background:transparent}
+canvas.night{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;z-index:0;pointer-events:none;display:block}
+body>main,body>footer,body>.skip{position:relative;z-index:1}
+body>.bar{z-index:96}
+body>.menu{z-index:92}
+.no-webgl body{background:var(--ink)}
+/* hero: the night sky and water are the hero's backdrop; the drawn contour/river give way to them */
+.hero{background:transparent}
+.hero>.field,.hero>.river{display:none}
+/* night: drop the dark scrim over the hero stack so the sky shows through and the screens stay lit */
+@media (min-width:901px){ .hero .stage::after{display:none} }
+.hero h1,.hero-lede{text-shadow:0 2px 30px rgba(2,4,12,.9),0 0 80px rgba(2,4,12,.7)}
+/* night: each project world is a lit scene that rises out of the water between stretches of open water */
+.world{--in:1;--out:0;border-top:0}
+@media (min-width:901px){.world{margin-top:55vh}.more.reel{margin-top:40vh}}
+.world-scene{position:absolute;inset:0;overflow:visible;
+  opacity:calc(var(--in) * (1 - var(--out) * .85));
+  transform:translate3d(0,calc((1 - var(--in)) * 16vh - var(--out) * 6vh),0) scale(calc(.965 + .035 * var(--in)));
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 11%,#000 84%,rgba(0,0,0,.55) 94%,transparent 100%),linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(180deg,transparent 0,#000 11%,#000 84%,rgba(0,0,0,.55) 94%,transparent 100%),linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%);
+  mask-composite:intersect;
+  will-change:transform,opacity}
+.world-scene>.world-bg,.world-scene>.world-shade,.world-scene>canvas,.world-scene>.laser,.world-scene>.skyline,.world-scene>.garland{position:absolute}
+.world-refl{position:absolute;left:0;right:0;bottom:100%;height:42%;pointer-events:none;overflow:hidden;transform:scaleY(-1);
+  opacity:calc(.6 * var(--in) * (1 - var(--out)));
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.3) 50%,rgba(0,0,0,.75) 100%),linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.3) 50%,rgba(0,0,0,.75) 100%),linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%);
+  mask-composite:intersect;
+  filter:blur(3px) brightness(.75) saturate(.9)}
+.world-refl>*{position:absolute;inset:0}
+/* ripple the reflection */
+.world-refl::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(4,6,13,0) 0 5px,rgba(4,6,13,.35) 6px 8px);mix-blend-mode:multiply}
+@media (max-width:900px){
+  .world{margin-top:22vh}
+  .world-scene{transform:translate3d(0,calc((1 - var(--in)) * 10vh),0);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 6%,#000 92%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 6%,#000 92%,transparent 100%)}
+  .world-refl{display:none}
+}
+@media (prefers-reduced-motion:reduce){.world{margin-top:0}.world-scene{opacity:1;transform:none;-webkit-mask-image:none;mask-image:none}.world-refl{display:none}}
+
+/* night: the section itself is clear water; each world's own backdrop lives inside its scene so it fades at the edges */
+.world{background:transparent!important}
+.world-tone{position:absolute;inset:0;z-index:0;pointer-events:none}
+.w-rr .world-tone{background:radial-gradient(90% 80% at 70% 50%,#18263d 0%,#0a111c 70%)}
+.w-lu .world-tone{background:radial-gradient(90% 80% at 75% 55%,#2b2213 0%,#0c0a07 70%)}
+
+/* night: let the water show through the offer band and the pricing care block */
+.offer{background:linear-gradient(180deg,rgba(6,9,20,.42),rgba(6,9,20,.62));color:var(--paper);border-top:1px solid var(--line)}
+.offer p{color:var(--muted)}
+.offer .tlink{color:var(--paper)}
+.offer .btn{background:var(--gold);color:var(--ink)}
+.offer .btn:hover{color:var(--paper)}
+.offer .kicker{color:var(--gold)}
+.offer .honest{border-top-color:rgba(243,237,227,.22)}
+.offer .honest span{color:var(--muted)}
+.care{background:linear-gradient(180deg,rgba(8,7,6,.35),rgba(8,7,6,.6))}
