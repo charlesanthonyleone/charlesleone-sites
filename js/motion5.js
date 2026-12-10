@@ -14,20 +14,28 @@
     var mob = function () { return innerWidth <= 900; };
     function srcOf(v) { return (mob() && v.dataset.srcSm) || v.dataset.src; }
     function show(i, user) {
-      var prev = cur; cur = i;
+      var prev = cur; cur = i; var v = vids[i], tok = (show._k = (show._k || 0) + 1);
+      if (v && !v.getAttribute('src')) v.src = srcOf(v);
+      /* swap only once the incoming clip has a frame, so the URL pill and the picture always change together */
+      var go = function () { if (tok !== show._k) return; swap(i, prev); };
+      if (!v || v.readyState >= 2 || reduce) go();
+      else { var done = false, once = function () { if (!done) { done = true; go(); } }; v.addEventListener('loadeddata', once, { once: true }); setTimeout(once, 2500); }
+      tabs.forEach(function (b, k) { b.classList.remove('on'); b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+      void (tabs[i] && tabs[i].offsetWidth); if (tabs[i]) tabs[i].classList.add('on');
+      schedule();
+    }
+    function swap(i, prev) {
       vids.forEach(function (v, k) {
         var on = k === i; v.classList.toggle('on', on); v.classList.toggle('out', k === prev && !on);
-        if (on) { if (!v.getAttribute('src')) { v.src = srcOf(v); } if (!reduce && vis) { try { v.currentTime = 0; } catch (e) {} v.play().catch(function () {}); } }
+        if (on) { if (!reduce && vis) { try { v.currentTime = 0; } catch (e) {} v.play().catch(function () {}); } }
         else if (k !== prev) v.pause();
       });
       clearTimeout(show._t); show._t = setTimeout(function () { vids.forEach(function (v, k) { if (k !== cur) { v.pause(); v.classList.remove('out'); } }); imgs.forEach(function (m) { m.classList.remove('out'); }); }, 1100);
       imgs.forEach(function (m, k) { m.classList.toggle('on', k === i); m.classList.toggle('out', k === prev && k !== i); });
-      tabs.forEach(function (b, k) { b.classList.remove('on'); b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
-      void (tabs[i] && tabs[i].offsetWidth); if (tabs[i]) tabs[i].classList.add('on');
-      if (host) host.textContent = tabs[i].dataset.host; if (live) live.href = tabs[i].dataset.url;
+      /* the address changes as the incoming page crosses the middle of the frame */
+      clearTimeout(swap._h); swap._h = setTimeout(function () { if (host) host.textContent = tabs[i].dataset.host; if (live) live.href = tabs[i].dataset.url; }, i === prev ? 0 : 480);
       /* warm the next clip only once this one is playing, so the first screen loads one video */
       var nx = vids[(i + 1) % vids.length]; if (nx && !reduce) setTimeout(function () { if (!nx.getAttribute('src')) { nx.preload = 'auto'; nx.src = srcOf(nx); } }, 3500);
-      schedule();
     }
     function schedule() { clearTimeout(timer); if (!reduce && vis) timer = setTimeout(function () { show((cur + 1) % tabs.length); }, DUR); }
     tabs.forEach(function (b, k) { b.addEventListener('click', function () { show(k, true); }); });
@@ -35,6 +43,12 @@
     if (reduce) tabs.forEach(function (b) { b.style.setProperty('--dur', '0s'); });
   }
 
+  /* the drawn skyline fills the free space under the hero copy on wide screens, never under the text */
+  var sky = $('.h5-sky'), hero = $('.h5'), acts = $('.h5-acts');
+  function fitSky() { if (!sky || !hero || !acts) return; if (innerWidth <= 1100) { sky.style.width = ''; sky.style.visibility = ''; return; }
+    var hb = hero.getBoundingClientRect(), ab = acts.getBoundingClientRect(), avail = hb.bottom - 8 - ab.bottom - 36, w = Math.min(470, innerWidth * .29, avail * 700 / 300);
+    sky.style.width = Math.max(0, w) + 'px'; sky.style.visibility = w < 200 ? 'hidden' : ''; }
+  fitSky(); addEventListener('resize', fitSky); addEventListener('load', fitSky);
   if (reduce) return;
   var rig = $('.h5-rig'), scs = $$('.sc-rig'), ticking = false;
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
