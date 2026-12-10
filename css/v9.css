@@ -66,3 +66,6 @@
 .nf404 .globe404{bottom:5vh;width:clamp(220px,22vw,330px)}
 .nf404{padding-bottom:calc(9vw + 20px)}
 @media (max-width:900px){ .nf404 .nf-strip{left:-40%;width:200%;max-width:none} .nf404 .globe404{bottom:auto} .nf404{padding-bottom:110px} }
+
+/* kicker sits clear of the title as well as the lights */
+.p-hero .world-inner .kicker{display:block;margin-bottom:14px}
