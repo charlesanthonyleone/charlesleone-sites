@@ -15,3 +15,28 @@
 .windex{border-top:0}
 @media (max-width:900px),(hover:none){ .windex li.wl{height:34px} .windex li.wl .lights{height:44px;top:-6px} .windex li:not(.wl){border-bottom:1px solid var(--line)} .windex li.wl+li{border-top:0} }
 @media (prefers-reduced-motion:reduce){ .windex li:not(.wl) a::after{transition:none} }
+
+/* ---------- 7. home hero: a full-width drawn skyline strip along the foot of the first screen ---------- */
+.h5-strip{display:none}
+@media (min-width:1101px){
+  .h5{padding-bottom:calc(11.8vw + 6px)!important;padding-top:clamp(112px,13vh,130px)!important}
+  .h5-copy{grid-row:1 / span 2!important}
+  .h5-stage{grid-row:1!important}
+  .h5-tabs{padding-bottom:0!important;margin-top:clamp(18px,2.6vh,30px)!important}
+  .h5-stage{max-width:calc((100svh - 11.8vw - 220px) * 1.48);}
+  .h5-strip{display:block;position:absolute;z-index:0;left:0;right:0;bottom:6px;width:100%;height:auto;pointer-events:none}
+  .h5-strip .la{fill:none;stroke:rgba(216,178,106,.5);stroke-width:1.3;stroke-dasharray:1;stroke-dashoffset:1;animation:skyDraw 2.8s var(--ease) .4s forwards}
+  .h5-strip .la.ground{stroke:rgba(216,178,106,.35)}
+  .h5-strip .win{fill:#f3c873;opacity:0;animation:winOn .9s ease forwards,winFlick 7s ease-in-out infinite;animation-delay:calc(2s + var(--d)),calc(4s + var(--d))}
+}
+@media (prefers-reduced-motion:reduce){ .h5-strip .la{animation:none;stroke-dashoffset:0} .h5-strip .win{animation:none;opacity:.5} }
+@keyframes skyDraw{to{stroke-dashoffset:0}}
+@keyframes winOn{to{opacity:.6}}
+@keyframes winFlick{0%,100%{opacity:.6}50%{opacity:.25}}
+.h5-sky .la{fill:none;stroke:rgba(216,178,106,.5);stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:1;animation:skyDraw 2.6s var(--ease) .5s forwards}
+.h5-sky .la.ground{stroke:rgba(216,178,106,.3)}
+.h5-sky .win{fill:#f3c873;opacity:0;animation:winOn .9s ease forwards,winFlick 7s ease-in-out infinite;animation-delay:calc(2.2s + var(--d)),calc(4s + var(--d))}
+@media (prefers-reduced-motion:reduce){ .h5-sky .la{animation:none;stroke-dashoffset:0} .h5-sky .win{animation:none;opacity:.5} }
+
+/* ---------- 8. the phone stands at the right of the browser, off the "I" of IntelOasis ---------- */
+@media (min-width:1101px){ .h5-ph{left:auto!important;right:-3%;bottom:-10%;width:19%} }
