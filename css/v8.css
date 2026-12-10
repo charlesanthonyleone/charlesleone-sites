@@ -151,3 +151,20 @@
 .seq.pk-inteloasis{--dimk:.25;--opfloor:.72}
 .seq.pk-remote-robotics{--dimk:.5}
 .seq.pk-inteloasis .seq-desk{background:#0f0e22}
+
+/* ---------- 11. 404: lights and a snow globe with the skyline inside ---------- */
+.nf404{position:relative;overflow:hidden}
+.nf404 .wrap{position:relative;z-index:2}
+.globe404{position:absolute;right:clamp(20px,6vw,140px);bottom:5vh;width:clamp(200px,21vw,320px);height:auto;z-index:1;filter:drop-shadow(0 30px 50px rgba(0,0,0,.6))}
+.globe404 .gring{fill:rgba(190,205,255,.06);stroke:rgba(240,215,158,.7);stroke-width:2.4}
+.globe404 .gl{fill:none;stroke:rgba(240,215,158,.75);stroke-width:1.4;stroke-linejoin:round}
+.globe404 .gf{fill:#fff;animation:gfall 7s linear infinite}
+.globe404 .gdrift{fill:#f3efe6}
+.globe404 .gbase{fill:#2a1812;stroke:rgba(240,215,158,.6);stroke-width:1.6}
+.globe404 .gbase-l{stroke:#d8312c;stroke-width:5;stroke-dasharray:8 8}
+.globe404 .gtxt{font:500 24px var(--serif);fill:#f0d79e;text-anchor:middle}
+@keyframes gfall{0%{transform:translate(0,-60px);opacity:0}12%{opacity:1}100%{transform:translate(16px,200px);opacity:.9}}
+.globe404{animation:gwobble 9s ease-in-out infinite}
+@keyframes gwobble{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@media (max-width:900px){ .globe404{position:relative;right:auto;top:auto;bottom:auto;display:block;margin:30px auto 0;transform:none;animation:none;width:min(260px,70vw)} .nf404{flex-direction:column;justify-content:center} }
+@media (prefers-reduced-motion:reduce){ .globe404,.globe404 .gf{animation:none} }
