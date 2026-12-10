@@ -79,6 +79,9 @@
     io.unobserve(e.target);
   }), { rootMargin: '0px 0px -8% 0px', threshold: .06 });
   $$('.rv,.rv-mask,.rule,.head,[data-count]').forEach(el => io.observe(el));
+  /* pricing: every tier icon redraws each time its row scrolls into view */
+  const tio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('draw', e.isIntersecting)), { rootMargin: '-12% 0px -12% 0px', threshold: .25 });
+  $$('.tier').forEach(el => tio.observe(el));
 
   /* ---------- contour field (marching squares on noise) ---------- */
   const P = new Uint8Array(512); { const p = [...Array(256).keys()];
@@ -397,7 +400,7 @@
           desk.style.filter = `brightness(${1 - a * .45})`;
           desk.style.opacity = Math.max(0, 1 - b * 1.6);
           let tx = 0, ty = 0, sc = 1;
-          if (ph.offsetWidth) { const tw = W * .14, s = tw / ph.offsetWidth; tx = (W * .855 - ph.offsetLeft) * b; ty = (Hs * .9 - ph.offsetHeight * s - ph.offsetTop) * b; sc = 1 + (s - 1) * b; }
+          if (ph.offsetWidth) { const tw = W * (q.classList.contains("pk-herownhouse") ? .175 : .14), s = tw / ph.offsetWidth; tx = (W * .855 - ph.offsetLeft) * b; ty = (Hs * .9 - ph.offsetHeight * s - ph.offsetTop) * b; sc = 1 + (s - 1) * b; }
           ph.style.transformOrigin = '0 0'; ph.style.opacity = a;
           ph.style.transform = `translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) translate3d(${(1 - a) * 40 * sgn}%,${(1 - a) * 30}%,${a * 60}px) rotate(${(1 - a) * 8 * sgn}deg) scale(${(sc * (.8 + a * .2)).toFixed(4)})`;
         }
