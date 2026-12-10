@@ -45,7 +45,7 @@
 
   /* the drawn skyline fills the free space under the hero copy on wide screens, never under the text */
   var sky = $('.h5-sky'), hero = $('.h5'), acts = $('.h5-acts');
-  function fitSky() { if (!sky || !hero || !acts) return; if (innerWidth <= 1100) { sky.style.width = ''; sky.style.visibility = ''; return; }
+  function fitSky() { if (!sky || !hero || !acts) return; if (innerWidth <= 900) { sky.style.width = ''; sky.style.visibility = ''; return; }
     var hb = hero.getBoundingClientRect(), ab = acts.getBoundingClientRect(), avail = hb.bottom - 8 - ab.bottom - 36, w = Math.min(470, innerWidth * .29, avail * 700 / 300);
     sky.style.width = Math.max(0, w) + 'px'; sky.style.visibility = w < 200 ? 'hidden' : ''; }
   fitSky(); addEventListener('resize', fitSky); addEventListener('load', fitSky);
@@ -54,7 +54,7 @@
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
   function update() {
     ticking = false; var H = innerHeight, mob = innerWidth <= 900;
-    if (rig) { if (innerWidth > 1100) { var q = clamp(scrollY / (H * .55), 0, 1), f = 1 - Math.pow(1 - q, 2);
+    if (rig) { if (innerWidth > 900) { var q = clamp(scrollY / (H * .55), 0, 1), f = 1 - Math.pow(1 - q, 2);
         rig.style.setProperty('--hry', (-13 * (1 - f)).toFixed(2) + 'deg'); rig.style.setProperty('--hrx', (5 * (1 - f)).toFixed(2) + 'deg'); rig.style.setProperty('--sc', (.96 + .04 * f).toFixed(4)); }
       else { var r = stage.getBoundingClientRect(), p = clamp(1 - (r.top - H * .18) / (H * .7), 0, 1), e = 1 - Math.pow(1 - p, 2);
         rig.style.setProperty('--rx', ((mob ? 14 : 22) * (1 - e)).toFixed(2) + 'deg'); rig.style.setProperty('--sc', (.93 + .07 * e).toFixed(4)); } }

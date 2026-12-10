@@ -1,0 +1,9 @@
+/* v9: Qualor v8 fixes. Loaded after v8.css. */
+
+/* ---------- 4. kickers get room under the light string ---------- */
+@media (min-width:901px){
+  .p-hero.pk-inteloasis .world-inner.p-hero-grid,.p-hero.pk-lifequest .world-inner.p-hero-grid,.p-hero.pk-scavengia .world-inner.p-hero-grid,.p-hero.pk-tapback .world-inner.p-hero-grid{padding-top:210px}
+}
+@media (max-width:900px){
+  .p-hero .world-inner.p-hero-grid{padding-top:136px}
+}

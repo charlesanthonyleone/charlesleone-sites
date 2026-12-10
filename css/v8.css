@@ -18,7 +18,7 @@
 
 /* ---------- 7. home hero: a full-width drawn skyline strip along the foot of the first screen ---------- */
 .h5-strip{display:none}
-@media (min-width:1101px){
+@media (min-width:901px){
   .h5{padding-bottom:calc(11.8vw + 6px)!important;padding-top:clamp(112px,13vh,130px)!important}
   .h5-copy{grid-row:1 / span 2!important}
   .h5-stage{grid-row:1!important}
@@ -39,7 +39,7 @@
 @media (prefers-reduced-motion:reduce){ .h5-sky .la{animation:none;stroke-dashoffset:0} .h5-sky .win{animation:none;opacity:.5} }
 
 /* ---------- 8. the phone stands at the right of the browser, off the "I" of IntelOasis ---------- */
-@media (min-width:1101px){ .h5-ph{left:auto!important;right:-3%;bottom:-10%;width:19%} }
+@media (min-width:901px){ .h5-ph{left:auto!important;right:-3%;bottom:-10%;width:19%} }
 
 /* ---------- 2 + 9. Leone University, Tapback and R&R: drawn scenery in place of the radial washes ---------- */
 .p-hero.pk-leone-university,.seq.pk-leone-university{background:#0b0906}
