@@ -7,3 +7,17 @@
 @media (max-width:900px){
   .p-hero .world-inner.p-hero-grid{padding-top:136px}
 }
+
+/* ---------- 2. HerOwnHouse Details: tabs clear of the garland, bigger stack ---------- */
+@media (min-width:901px){
+  .seq.pk-herownhouse .seq-caps{top:172px!important}
+  .seq.pk-herownhouse .seq-stage{width:min(1240px,92vw);aspect-ratio:16/9.7;margin-top:70px;transform:translateY(-3vh)}
+  .seq.pk-herownhouse .seq-det.d1{left:-1%;width:41%;bottom:9%}
+  .seq.pk-herownhouse .seq-det.d2{left:41.5%;width:41%;bottom:9%}
+  /* the host caption belongs to the desktop/phone frames; drop it before the ground strip appears */
+  .seq.pk-herownhouse .seq-desk figcaption{opacity:calc(1 - var(--a,0) * 4 - var(--b,0) * 4)}
+}
+@media (min-width:901px) and (max-width:1180px){
+  .seq.pk-herownhouse .seq-det.d1{width:39%}
+  .seq.pk-herownhouse .seq-det.d2{left:40%;width:39%}
+}
