@@ -11,13 +11,22 @@
     var vids = $$('.h5-bw video'), imgs = $$('.h5-ph img'), tabs = $$('.h5-tabs button'), host = $('.h5-host'), live = $('.h5-live');
     var cur = 0, timer = 0, vis = true, DUR = 6500;
     tabs.forEach(function (b) { b.style.setProperty('--dur', DUR + 'ms'); });
+    var mob = function () { return innerWidth <= 900; };
+    function srcOf(v) { return (mob() && v.dataset.srcSm) || v.dataset.src; }
     function show(i, user) {
-      cur = i;
-      vids.forEach(function (v, k) { var on = k === i; v.classList.toggle('on', on); if (on) { if (!v.src) v.src = v.dataset.src; if (!reduce && vis) { try { v.currentTime = 0; } catch (e) {} v.play().catch(function () {}); } } else v.pause(); });
-      imgs.forEach(function (m, k) { m.classList.toggle('on', k === i); });
+      var prev = cur; cur = i;
+      vids.forEach(function (v, k) {
+        var on = k === i; v.classList.toggle('on', on); v.classList.toggle('out', k === prev && !on);
+        if (on) { if (!v.getAttribute('src')) { v.src = srcOf(v); } if (!reduce && vis) { try { v.currentTime = 0; } catch (e) {} v.play().catch(function () {}); } }
+        else if (k !== prev) v.pause();
+      });
+      clearTimeout(show._t); show._t = setTimeout(function () { vids.forEach(function (v, k) { if (k !== cur) { v.pause(); v.classList.remove('out'); } }); imgs.forEach(function (m) { m.classList.remove('out'); }); }, 1100);
+      imgs.forEach(function (m, k) { m.classList.toggle('on', k === i); m.classList.toggle('out', k === prev && k !== i); });
       tabs.forEach(function (b, k) { b.classList.remove('on'); b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
       void (tabs[i] && tabs[i].offsetWidth); if (tabs[i]) tabs[i].classList.add('on');
       if (host) host.textContent = tabs[i].dataset.host; if (live) live.href = tabs[i].dataset.url;
+      /* warm the next clip only once this one is playing, so the first screen loads one video */
+      var nx = vids[(i + 1) % vids.length]; if (nx && !reduce) setTimeout(function () { if (!nx.getAttribute('src')) { nx.preload = 'auto'; nx.src = srcOf(nx); } }, 3500);
       schedule();
     }
     function schedule() { clearTimeout(timer); if (!reduce && vis) timer = setTimeout(function () { show((cur + 1) % tabs.length); }, DUR); }
@@ -31,8 +40,10 @@
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
   function update() {
     ticking = false; var H = innerHeight, mob = innerWidth <= 900;
-    if (rig) { var r = stage.getBoundingClientRect(), p = clamp(1 - (r.top - H * .18) / (H * .7), 0, 1), e = 1 - Math.pow(1 - p, 2);
-      rig.style.setProperty('--rx', ((mob ? 14 : 22) * (1 - e)).toFixed(2) + 'deg'); rig.style.setProperty('--sc', (.93 + .07 * e).toFixed(4)); }
+    if (rig) { if (innerWidth > 1100) { var q = clamp(scrollY / (H * .55), 0, 1), f = 1 - Math.pow(1 - q, 2);
+        rig.style.setProperty('--hry', (-13 * (1 - f)).toFixed(2) + 'deg'); rig.style.setProperty('--hrx', (5 * (1 - f)).toFixed(2) + 'deg'); rig.style.setProperty('--sc', (.96 + .04 * f).toFixed(4)); }
+      else { var r = stage.getBoundingClientRect(), p = clamp(1 - (r.top - H * .18) / (H * .7), 0, 1), e = 1 - Math.pow(1 - p, 2);
+        rig.style.setProperty('--rx', ((mob ? 14 : 22) * (1 - e)).toFixed(2) + 'deg'); rig.style.setProperty('--sc', (.93 + .07 * e).toFixed(4)); } }
     scs.forEach(function (el) { var b = el.parentNode.getBoundingClientRect(); if (b.bottom < -100 || b.top > H + 100) return;
       var c = (b.top + b.height / 2 - H / 2) / H; el.style.setProperty('--py', (c * (mob ? -30 : -70)).toFixed(1) + 'px'); });
   }

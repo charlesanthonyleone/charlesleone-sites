@@ -8,23 +8,27 @@
 
   /* ---- string lights: a warm strand in shallow swags, rebuilt on resize ---- */
   function lights() {
-    var box = document.querySelector('.lights'); if (!box || season !== 'winter') return;
-    function build() {
-      var W = box.clientWidth, mob = W < 700, swags = mob ? 2 : 4, sag = mob ? 22 : 34, top = 6, per = mob ? 9 : 13;
-      var seg = W / swags, d = '', html = '', k = 0;
-      for (var s = 0; s < swags; s++) {
-        var x0 = s * seg, x1 = x0 + seg;
-        d += (s ? ' ' : 'M' + x0 + ' ' + top) + ' Q' + (x0 + seg / 2) + ' ' + (top + sag * 2) + ' ' + x1 + ' ' + top;
-        for (var i = 1; i < per; i++) {
-          var u = i / per, x = x0 + seg * u, y = top + sag * 4 * u * (1 - u) * 1 + 1;
-          var slope = sag * 4 * (1 - 2 * u) / seg, ang = Math.atan(slope) * 57.3;
-          html += '<b style="left:' + x.toFixed(1) + 'px;top:' + y.toFixed(1) + 'px;--r:' + (ang * .6 + rnd(-8, 8)).toFixed(1) + 'deg;--d:' + (-rnd(0, 6)).toFixed(2) + 's;--t:' + rnd(3, 6.5).toFixed(2) + 's"></b>';
-          k++;
+    if (season !== 'winter') return;
+    Array.prototype.forEach.call(document.querySelectorAll('.lights'), function (box) {
+      var rule = box.classList.contains('rule-lights');
+      function build() {
+        var W = box.clientWidth, mob = W < 700, swags = +(box.dataset.swags || (mob ? 2 : rule ? 3 : 4)), sag = rule ? (mob ? 12 : 18) : (mob ? 22 : 34), top = 6, per = rule ? (mob ? 7 : 11) : (mob ? 9 : 13);
+        if (!W) return;
+        var seg = W / swags, d = '', html = '';
+        for (var s = 0; s < swags; s++) {
+          var x0 = s * seg;
+          // a hand-hung wire: each swag sampled as a curve with a little wobble, so it reads as drawn, not ruled
+          for (var q = 0; q <= 24; q++) { var u0 = q / 24, xx = x0 + seg * u0, yy = top + sag * 4 * u0 * (1 - u0) + (q % 24 ? Math.sin(u0 * 9 + s * 2.3) * .9 : 0); d += (s === 0 && q === 0 ? 'M' : ' L') + xx.toFixed(1) + ' ' + yy.toFixed(1); }
+          for (var i = 1; i < per; i++) {
+            var u = i / per, x = x0 + seg * u, y = top + sag * 4 * u * (1 - u) + 1;
+            var slope = sag * 4 * (1 - 2 * u) / seg, ang = Math.atan(slope) * 57.3;
+            html += '<b style="left:' + x.toFixed(1) + 'px;top:' + y.toFixed(1) + 'px;--r:' + (ang * .6 + rnd(-8, 8)).toFixed(1) + 'deg;--d:' + (-rnd(0, 6)).toFixed(2) + 's;--t:' + rnd(3, 6.5).toFixed(2) + 's"></b>';
+          }
         }
+        box.innerHTML = '<svg aria-hidden="true"><path d="' + d + '"/></svg>' + html;
       }
-      box.innerHTML = '<svg aria-hidden="true"><path d="' + d + '"/></svg>' + html;
-    }
-    build(); var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(build, 200); });
+      build(); var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(build, 200); });
+    });
   }
 
   /* ---- particles in three depths: far and mid behind the content, a few soft near flakes in front ---- */
@@ -48,7 +52,7 @@
     function make(L, any) { return { L: L, x: rnd(0, W), y: any ? rnd(0, H) : rnd(-30, -10), r: rnd(L.r[0], L.r[1]), v: rnd(L.v[0], L.v[1]), p: rnd(0, 6.28), w: rnd(.5, 1.5) }; }
     function size() {
       var dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ps = []; layers.forEach(function (L) { var n = Math.max(2, Math.round(L.n * W / 1440 * (W < 700 ? 1.3 : 1))); for (var i = 0; i < n; i++) ps.push(make(L, true)); });
+      ps = []; layers.forEach(function (L) { var n = L.n === 0 ? 0 : Math.max(2, Math.round(L.n * W / 1440 * (W < 700 ? 1.3 : 1))); for (var i = 0; i < n; i++) ps.push(make(L, true)); });
     }
     function draw(t, dt) {
       cx.clearRect(0, 0, W, H); var wind = 8 + Math.sin(t * .13) * 10;
@@ -65,6 +69,8 @@
   }
   function init() {
     lights();
+    var calm = document.documentElement.getAttribute('data-snow') === 'calm';
+    if (calm) { LAYERS[0].n = 40; LAYERS[1].n = 14; LAYERS[2].n = 0; }
     var back = Field('snow-back', LAYERS.filter(function (L) { return !L.front; })), front = Field('snow-front', LAYERS.filter(function (L) { return L.front; }));
     if (reduce) { back.still(); return; }
     var last = performance.now(), on = true;

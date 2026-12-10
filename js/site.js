@@ -39,7 +39,7 @@
 
   /* ---------- header, menu, sticky CTA ---------- */
   const bar = $('.bar');
-  const STICKY_ZONES = $$('.hero-actions, .offer, .cta-band, .foot');
+  const STICKY_ZONES = $$('.scrub, .hero-actions, .h5-acts, .h5-stage, .sc, .seq, .p-hero .p-devices, .more, .offer, .cta-band, .foot');
   const onScroll = () => {
     bar && bar.classList.toggle('solid', scrollY > 30);
     root.classList.toggle('show-sticky', scrollY > innerHeight * .75 && !root.classList.contains('no-sticky'));
@@ -170,11 +170,16 @@
   $$('canvas[data-particles]').forEach(c => particles(c, c.dataset.particles));
 
   /* ---------- lazy videos: play only when visible ---------- */
+  // load a clip once its section is within about a screen; small screens get the small encode; play only while visible
+  const pickSrc = v => (innerWidth <= 900 && v.dataset.srcSm) || v.dataset.src;
+  const vload = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const v = e.target; if (!v.getAttribute('src') && v.dataset.src) { v.preload = 'auto'; v.src = pickSrc(v); } vload.unobserve(v); } }), { rootMargin: '100% 0px 100% 0px' });
   const vio = new IntersectionObserver(es => es.forEach(e => {
     const v = e.target;
-    if (e.isIntersecting) { if (!v.src && v.dataset.src) v.src = v.dataset.src; if (!reduce) v.play().catch(() => {}); }
+    if (e.isIntersecting) { if (!v.getAttribute('src') && v.dataset.src) v.src = pickSrc(v); if (!reduce) v.play().catch(() => {}); }
     else v.pause();
   }), { threshold: .2 });
+  const startLazy = () => $$('video[data-lazy]').forEach(v => vload.observe(v));
+  if (d.readyState === 'complete') setTimeout(startLazy, 600); else addEventListener('load', () => setTimeout(startLazy, 600));
   $$('video[data-lazy]').forEach(v => vio.observe(v));
 
   /* ---------- hero: cycling stage ---------- */
@@ -281,7 +286,7 @@
   const scrub = $('.scrub');
   if (scrub) {
     const stps = $$('.stp', scrub), bars = $$('.progress i', scrub), dev = $('.device', scrub), url = $('.url', scrub), urlT = $('.url-t', scrub), covers = $$('.cover', scrub);
-    const N = stps.length;
+    const N = stps.length, slices = $$('.sl', scrub);
     const apply = p => {
       const seg = p * N, idx = Math.min(N - 1, Math.floor(seg)), f = seg - idx;
       stps.forEach((s, i) => s.classList.toggle('on', reduce ? true : i === idx));
@@ -294,6 +299,7 @@
       let built = 1;
       if (build < 1) { const k = build * (stops.length - 1), j = Math.floor(k), f = k - j; built = stops[j] + (stops[j + 1] - stops[j]) * (f < .72 ? f / .72 : 1); }
       dev.style.setProperty('--built', built.toFixed(4));
+      slices.forEach((el, i) => el.style.setProperty('--o', reduce ? 1 : clamp((build - i / slices.length) * slices.length / .75).toFixed(3)));
       const pg = clamp((seg - 1.25) / 1.75);
       dev.style.setProperty('--scroll', (pg * 100).toFixed(2));
       dev.style.setProperty('--built', (built + (1 - built) * pg).toFixed(4));
@@ -352,6 +358,14 @@
   // If no email is set, the photo note must not promise an email that opens.
   if (!MAIL_OK) { const n = $('.fnote'); if (n) n.textContent = 'Have photos or a logo? Keep them handy. You\'ll be able to send them along once inquiries open.'; }
 
+  /* ---------- start form: a candy-cane rail that fills as you answer ---------- */
+  const frm = $('#start-form'), rail = $('.frail');
+  if (frm && rail) {
+    const fs = $$('input,textarea', frm), nb = $('.frail-n b', rail);
+    const upd = () => { const n = fs.filter(f => f.value.trim()).length; rail.style.setProperty('--fill', (n / fs.length).toFixed(3)); if (nb) nb.textContent = n; rail.classList.toggle('full', n === fs.length); };
+    frm.addEventListener('input', upd); upd();
+  }
+
   /* ---------- project pages: scroll-driven device sequence ---------- */
   const seqs = $$('[data-seq]');
   if (seqs.length) {
@@ -362,15 +376,20 @@
         const r = q.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) continue;
         const p = clamp(-r.top / (r.height - innerHeight));
         const desk = $('.seq-desk', q), ph = $('.seq-phone', q), d1 = $('.d1', q), d2 = $('.d2', q);
-        const a = e(seg(p, .12, .45)), b = e(seg(p, .5, .85));
-        // desktop recedes as the phone advances
+        const a = e(seg(p, .12, .45)), b = e(seg(p, .5, .8)), b2 = e(seg(p, .56, .86));
+        const mob = innerWidth <= 900, W = q.querySelector('.seq-stage').offsetWidth, Hs = q.querySelector('.seq-stage').offsetHeight;
+        // desktop recedes as the phone advances, then steps away for the details
         desk.style.transform = `translate3d(${-a * 10}%,${-a * 4}%,${-a * 380}px) rotateY(${a * 16}deg) scale(${1 - a * .12})`;
         desk.style.filter = `brightness(${1 - a * .45})`;
-        const mob = innerWidth <= 900; q.style.setProperty('--b', b.toFixed(3));
-        ph.style.opacity = a; ph.style.transform = `translate3d(${(1 - a) * 40}%,${(1 - a) * 30}%,${a * 120}px) rotate(${(1 - a) * 10 - b * 4}deg) scale(${mob ? .85 + a * .15 - b * .08 : .8 + a * .2 - b * .12})`;
-        desk.style.opacity = 1 - b * (mob ? 1 : .35);
-        d1.style.opacity = b; d1.style.transform = `translate3d(${(1 - b) * -30}%,${(1 - b) * -20}%,0) rotate(${-3 + b * 1}deg) scale(${.85 + b * .15})`;
-        d2.style.opacity = b; d2.style.transform = `translate3d(${(1 - b) * 30}%,${(1 - b) * 25}%,0) rotate(${3 - b * 1}deg) scale(${.85 + b * .15})`;
+        desk.style.opacity = 1 - b * (mob ? 1 : .97);
+        q.style.setProperty('--b', b2.toFixed(3));
+        // phone: arrives, then (desktop) settles into the details row on the rail
+        let tx = 0, ty = 0, sc = 1;
+        if (!mob && ph.offsetWidth) { const tw = W * .14, s = tw / ph.offsetWidth; tx = (W * .855 - ph.offsetLeft) * b; ty = (Hs * .9 - ph.offsetHeight * s - ph.offsetTop) * b; sc = 1 + (s - 1) * b; }
+        ph.style.transformOrigin = '0 0'; ph.style.opacity = a;
+        ph.style.transform = `translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) translate3d(${(1 - a) * 40}%,${(1 - a) * 30}%,${a * 60}px) rotate(${(1 - a) * 8}deg) scale(${(sc * (mob ? .85 + a * .15 : .8 + a * .2)).toFixed(4)})`;
+        d1.style.opacity = b; d1.style.transform = `translate3d(0,${(1 - b) * 14}%,0) scale(${.96 + b * .04})`;
+        d2.style.opacity = b2; d2.style.transform = `translate3d(0,${(1 - b2) * 14}%,0) scale(${.96 + b2 * .04})`;
         const caps = $$('.seq-caps li', q), idx = p < .3 ? 0 : p < .62 ? 1 : 2;
         caps.forEach((c, i) => c.classList.toggle('on', i === idx));
       }
@@ -380,18 +399,22 @@
   }
 
 
-  /* ---------- more work: scroll-driven horizontal reel ---------- */
+  /* ---------- more work: a pinned reel that snaps each card to the centre ---------- */
   const reels = $$('[data-reel]');
   if (reels.length) {
+    const sstep = t => { const k = clamp((t - .28) / .44); return k * k * (3 - 2 * k); }; // dwell on each card, then glide
     const reelFrame = () => {
       for (const r of reels) {
-        if (reduce || small()) continue;
+        const track = $('.strip', r), cards = $$('li', track), n = cards.length, cnt = $('.reel-count b', r);
+        if (reduce || small()) { track.style.transform = ''; cards.forEach(c => { c.style.transform = ''; c.style.opacity = ''; }); continue; }
         const rect = r.getBoundingClientRect(); if (rect.bottom < 0 || rect.top > innerHeight) continue;
-        const p = clamp(-rect.top / (r.offsetHeight - innerHeight));
-        const track = $('.strip', r);
-        const dist = Math.max(0, track.scrollWidth - innerWidth);
-        track.style.transform = `translate3d(${(-p * dist).toFixed(1)}px,0,0)`;
-        const bar = $('.reel-bar i', r); if (bar) bar.style.transform = `scaleX(${(.12 + .88 * p).toFixed(3)})`;
+        const p = clamp(-rect.top / (r.offsetHeight - innerHeight)), f = p * (n - 1), k = Math.floor(f), pos = Math.min(n - 1, k + sstep(f - k));
+        const w = cards[0].offsetWidth, gap = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : w;
+        const x = innerWidth / 2 - (cards[0].offsetLeft + w / 2) - pos * gap;
+        track.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
+        cards.forEach((c, i) => { const d = Math.min(1, Math.abs(i - pos)); c.style.transform = `scale(${(1 - .16 * d).toFixed(4)})`; c.style.opacity = (1 - .55 * d).toFixed(3); c.classList.toggle('on', d < .5); });
+        if (cnt) cnt.textContent = String(Math.round(pos) + 1).padStart(2, '0');
+        const bar = $('.reel-bar i', r); if (bar) bar.style.transform = `scaleX(${((pos + 1) / n).toFixed(3)})`;
       }
     };
     let rq = false; addEventListener('scroll', () => { if (!rq) { rq = true; requestAnimationFrame(() => { reelFrame(); rq = false; }); } }, { passive: true });
