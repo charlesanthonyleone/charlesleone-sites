@@ -40,3 +40,47 @@
 
 /* ---------- 8. the phone stands at the right of the browser, off the "I" of IntelOasis ---------- */
 @media (min-width:1101px){ .h5-ph{left:auto!important;right:-3%;bottom:-10%;width:19%} }
+
+/* ---------- 2 + 9. Leone University, Tapback and R&R: drawn scenery in place of the radial washes ---------- */
+.p-hero.pk-leone-university,.seq.pk-leone-university{background:#0b0906}
+.p-hero.pk-tapback,.seq.pk-tapback{background:#0c0916}
+.p-hero.w-rr,.seq.pk-rnrexcavation{background:#0a111c}
+.p-hero.pk-tapback .world-bg{display:none}
+.lu-sun{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;max-height:80%;pointer-events:none;z-index:0}
+.lu-sun circle,.lu-sun path{fill:none;stroke:#e6bd72;stroke-width:1.1;stroke-opacity:.16}
+.lu-sun circle:nth-child(-n+3){stroke-opacity:.28}
+.lu-sun path{stroke-opacity:.08;stroke-dasharray:4 12}
+.lu-strip{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;pointer-events:none;z-index:1}
+.lu-strip .la,.skyline-draw~.lu-strip .la{fill:none;stroke:rgba(230,189,114,.55);stroke-width:1.3;stroke-dasharray:1;stroke-dashoffset:1;animation:skyDraw 3s var(--ease) .5s forwards}
+.lu-strip .la.ground{stroke:rgba(230,189,114,.4)}
+.lu-strip .win{fill:#ffd88a;opacity:0;animation:winOn .9s ease forwards,winFlick 7s ease-in-out infinite;animation-delay:calc(2s + var(--d)),calc(4s + var(--d))}
+.seq .lu-strip{bottom:0}
+/* the Leone University browser: about 60% of the screen, lifted, phone at its foot */
+@media (min-width:901px){
+  .p-hero.pk-leone-university .world-inner.p-hero-grid{grid-template-columns:minmax(0,1.9fr) minmax(0,.8fr);align-items:center;padding-top:110px;padding-bottom:12.5vw;column-gap:clamp(24px,3vw,56px)}
+  .p-hero.pk-leone-university .p-devices{align-self:center;margin-bottom:0}
+  .p-hero.pk-leone-university .p-dev-screen{width:100%;margin-left:0;filter:brightness(1.1) saturate(1.05)}
+  .p-hero.pk-leone-university .p-devices .phone{left:-4%!important;bottom:-7%;width:clamp(120px,10.5vw,180px)}
+  .p-hero.pk-leone-university .skyline-draw{height:36%}
+}
+@media (max-width:900px){ .lu-strip{display:none} .lu-sun{max-height:44%} }
+/* Tapback: glass shards that catch light */
+.shards{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.shards polygon{fill:rgba(201,166,255,.035);stroke:rgba(201,166,255,.32);stroke-width:1.2}
+.shards .glint{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:60 2000;stroke-dashoffset:60;opacity:.85;animation:glint8 7s ease-in-out infinite}
+.shards .g2{animation-delay:1.7s}.shards .g3{animation-delay:3.4s}.shards .g4{animation-delay:5.1s}
+@keyframes glint8{0%{stroke-dashoffset:60;opacity:0}8%{opacity:.9}45%{stroke-dashoffset:-420;opacity:0}100%{stroke-dashoffset:-420;opacity:0}}
+/* R&R: a surveyor's grid, dimension lines and a transit */
+.survey{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.survey .sgrid line{stroke:rgba(240,180,41,.06);stroke-width:1}
+.survey .dim path,.survey .transit path,.survey .transit circle{fill:none;stroke:rgba(240,180,41,.45);stroke-width:1.2;stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw6 3.4s var(--ease) .4s forwards}
+.survey .dim path{fill:rgba(240,180,41,.45)}
+.survey .dim text{fill:rgba(240,180,41,.6);font:500 14px var(--sans);letter-spacing:.14em;text-anchor:middle}
+@media (prefers-reduced-motion:reduce){ .lu-strip .la,.survey path,.survey circle{animation:none;stroke-dashoffset:0} .lu-strip .win{animation:none;opacity:.5} .shards .glint{animation:none;opacity:0} }
+@media (min-width:901px){
+  .p-hero.pk-tapback .world-inner.p-hero-grid{align-items:center;padding-bottom:6vh}
+  .p-hero.pk-tapback .p-devices{align-self:center;margin-bottom:0}
+  .p-hero.pk-tapback .p-dev-screen{width:92%}
+}
+.shards polygon{fill:rgba(201,166,255,.075);stroke:rgba(214,190,255,.6)}
+.motif-glass i{border-color:rgba(214,190,255,.5)!important}
