@@ -725,3 +725,35 @@ html{overflow-x:clip}
 /* ---------- v3 #12: footer links 44px tap targets ---------- */
 footer li a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
 @media (max-width:900px){ .seq-desk figcaption{opacity:calc(1 - var(--b,0) * 1.4)} }
+/* ---------- new pricing (Dec 9): Pro Elite launch price, care rows, deals ---------- */
+.amt.launch{display:flex;align-items:baseline;justify-content:flex-end;gap:.28em;white-space:nowrap}
+.amt.launch .was{font-size:.5em;color:var(--dim);text-decoration-thickness:2px;text-decoration-color:rgba(216,178,106,.85);font-weight:300}
+.launch-note{margin-top:10px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.tier .eg{margin-top:22px;padding-left:18px;border-left:1px solid var(--gold);color:var(--muted);max-width:44em}
+.tier .eg b{color:var(--paper);font-weight:500}
+.tier.grow .tf ul{columns:1}
+.crows{border-top:1px solid var(--line)}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) auto;gap:clamp(20px,4vw,60px);align-items:start;padding:clamp(30px,3.6vw,50px) 0;border-bottom:1px solid var(--line)}
+.crow h3{font-size:clamp(32px,3.2vw,52px)}
+.crow .cd p{color:var(--muted);max-width:40em}
+.crow .cd ul{list-style:none;margin-top:10px}
+.crow .cd li{padding:5px 0 5px 22px;position:relative;color:var(--muted)}
+.crow .cd li::before{content:"";position:absolute;left:0;top:17px;width:12px;height:1px;background:var(--gold)}
+.crow .cp{text-align:right;min-width:200px}
+.crow .cp .amt{font-size:clamp(56px,6vw,96px)}
+.crow .cp .per{margin-top:6px;color:var(--muted)}
+.seasonal{margin-top:26px;padding:22px 26px;border-left:3px solid var(--gold);background:rgba(216,178,106,.06);max-width:52em}
+.seasonal b{color:var(--paper);font-weight:500}
+.deals{border-top:1px solid var(--line);padding-bottom:clamp(60px,8vw,120px)}
+.deal-list{border-top:1px solid var(--line)}
+.deal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(16px,3vw,50px);align-items:baseline;padding:clamp(26px,3vw,42px) 0;border-bottom:1px solid var(--line)}
+.deal .dk{font-family:var(--serif);font-size:clamp(28px,2.8vw,44px);line-height:1.1}
+.deal .dv{font-family:var(--serif);font-size:clamp(30px,3vw,48px);color:var(--gold);line-height:1.1}
+.deal .dd{color:var(--muted);max-width:36em}
+@media (max-width:900px){
+  .amt.launch{justify-content:flex-start}
+  .crow{grid-template-columns:1fr;gap:12px}
+  .crow .cp{text-align:left;order:-1}
+  .deal{grid-template-columns:1fr;gap:6px}
+}
+.fromlbl{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
