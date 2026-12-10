@@ -174,7 +174,7 @@
 
   /* ---------- lazy videos: play only when visible ---------- */
   // load a clip once its section is within about a screen; small screens get the small encode; play only while visible
-  const pickSrc = v => (innerWidth <= 900 && v.dataset.srcSm) || v.dataset.src;
+  const pickSrc = v => (innerWidth >= 1100 && v.dataset.srcLg) || (innerWidth <= 900 && v.dataset.srcSm) || v.dataset.src;
   const vload = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const v = e.target; if (!v.getAttribute('src') && v.dataset.src) { v.preload = 'auto'; vshare(v, pickSrc(v)); } vload.unobserve(v); } }), { rootMargin: '100% 0px 100% 0px' });
   const vio = new IntersectionObserver(es => es.forEach(e => {
     const v = e.target;
