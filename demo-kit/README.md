@@ -27,4 +27,4 @@ Optional attributes: `data-opacity` (default `0.13`) and `data-color` (default `
 
 These only deter casual copying. Anyone technical can still get around them, for example by turning off JavaScript or taking a screenshot. Never send a client the finished files until they've paid. Host the mock-up yourself and send a link.
 
-`example.html` shows it in action.
+`example.html` shows it on a sample bakery mock-up (a made-up business, labeled as such).

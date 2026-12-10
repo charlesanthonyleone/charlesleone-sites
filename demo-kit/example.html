@@ -1,6 +1,98 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Demo kit example — Sample Bakery mock-up</title><meta name="robots" content="noindex">
-<style>body{margin:0;font:18px/1.6 Georgia,serif;background:#f6efe4;color:#2b1d12}header{padding:120px 8vw;background:#2b1d12;color:#f6efe4}h1{font-size:clamp(40px,7vw,90px);margin:0;font-weight:400}section{padding:80px 8vw}</style></head>
-<body><header><p>EXAMPLE ONLY · NOT A REAL BUSINESS</p><h1>Sample Bakery</h1><p>Fresh bread every morning.</p></header>
-<section><h2>Hours</h2><p>Mon–Sat 7am–3pm. Try right-clicking, selecting this text, or pressing Ctrl+S.</p></section>
-<script src="watermark.js" data-label="PREVIEW — Charles Leone" data-badge="Mock-up by Charles Leone · Not for publication"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Example mock-up: Hearth &amp; Hay Bakehouse (not a real business)</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{--cream:#f5ecdc;--crust:#7a3b1d;--ox:#3a1610;--ink:#24140e;--wheat:#d9a54a;--sage:#5d6b4a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:400;line-height:1.02;letter-spacing:-.01em}
+a{color:inherit}
+.tag{background:var(--ox);color:var(--cream);text-align:center;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:9px 16px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 6vw;border-bottom:1px solid rgba(36,20,14,.15)}
+.logo{font-family:"Fraunces",serif;font-size:24px}
+.logo small{display:block;font-family:"Instrument Sans";font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--crust)}
+nav ul{display:flex;gap:28px;list-style:none;font-size:15px}
+nav ul a{text-decoration:none}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:5vw;align-items:center;padding:80px 6vw 90px;position:relative;overflow:hidden}
+.open{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--sage);margin-bottom:22px}
+.open i{width:9px;height:9px;border-radius:50%;background:#4f9a4a;box-shadow:0 0 0 4px rgba(79,154,74,.18)}
+.hero h1{font-size:clamp(54px,7.5vw,120px);color:var(--ox)}
+.hero p{margin-top:24px;font-size:20px;max-width:26em;color:#4a3328}
+.acts{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+.b{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;background:var(--crust);color:var(--cream);text-decoration:none;font-weight:600}
+.b.o{background:transparent;color:var(--ox);box-shadow:inset 0 0 0 1.5px var(--ox)}
+.loaf{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:center}
+.loaf svg{width:100%;height:100%}
+.ring{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 55%,#f0d6a3 0%,#e7c07a 45%,transparent 70%)}
+.special{background:var(--wheat);color:var(--ox);padding:22px 6vw;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.special b{font-family:"Fraunces",serif;font-weight:400;font-size:28px}
+section{padding:90px 6vw}
+.menu h2,.visit h2{font-size:clamp(40px,5vw,72px);color:var(--ox)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px 70px;margin-top:46px}
+.cat{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--crust);margin-bottom:8px;grid-column:1/-1;border-bottom:1px solid rgba(36,20,14,.2);padding-bottom:10px;margin-top:20px}
+.item{display:flex;align-items:baseline;gap:10px}
+.item h3{font-size:24px}
+.item .dots{flex:1;border-bottom:1px dotted rgba(36,20,14,.4);transform:translateY(-5px)}
+.item .p{font-family:"Fraunces",serif;font-size:22px;color:var(--crust)}
+.item+p,.desc{font-size:15px;color:#6a5245;margin-top:-6px}
+.visit{background:var(--ox);color:var(--cream);display:grid;grid-template-columns:1fr 1fr;gap:6vw}
+.visit h2{color:var(--cream)}
+.hours{list-style:none;margin-top:30px}
+.hours li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(245,236,220,.18)}
+.hours li.today{color:var(--wheat);font-weight:600}
+.map{background:repeating-linear-gradient(0deg,transparent 0 38px,rgba(245,236,220,.08) 38px 39px),repeating-linear-gradient(90deg,transparent 0 38px,rgba(245,236,220,.08) 38px 39px),#4a1f16;min-height:320px;position:relative}
+.map::after{content:"";position:absolute;left:50%;top:46%;width:22px;height:22px;background:var(--wheat);border-radius:50% 50% 50% 0;transform:translate(-50%,-50%) rotate(-45deg);box-shadow:0 0 0 8px rgba(217,165,74,.25)}
+.map span{position:absolute;left:20px;bottom:16px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+footer{padding:40px 6vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;color:#6a5245}
+@media(max-width:800px){nav ul{display:none}.hero,.visit{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.loaf{max-width:320px}}
+</style>
+</head>
+<body>
+<div class="tag">Example mock-up for the Charles Leone demo kit · Hearth &amp; Hay is not a real business</div>
+<nav><div class="logo">Hearth &amp; Hay<small>Bakehouse</small></div><ul><li><a href="#menu">Menu</a></li><li><a href="#visit">Hours &amp; visit</a></li><li><a href="#visit">Order ahead</a></li></ul></nav>
+<header class="hero">
+  <div>
+    <p class="open"><i></i><span id="openTxt">Open today 7 am – 3 pm</span></p>
+    <h1>Bread worth getting up early for.</h1>
+    <p>Sourdough, cinnamon knots and strong coffee, baked every morning before the doors open.</p>
+    <div class="acts"><a class="b" href="#visit">Call to order</a><a class="b o" href="#visit">Get directions</a></div>
+  </div>
+  <div class="loaf" aria-hidden="true"><div class="ring"></div>
+    <svg viewBox="0 0 400 400" fill="none" stroke="#7a3b1d" stroke-width="2.2" stroke-linecap="round">
+      <ellipse cx="200" cy="230" rx="150" ry="92" fill="#c98a43" stroke="#7a3b1d"/>
+      <path d="M58 236c10 40 70 76 142 76s132-36 142-76" stroke="#5a2a14"/>
+      <path d="M120 190c30-30 70-36 96-22" stroke="#f5e1b8" stroke-width="5"/>
+      <path d="M150 230c34-34 80-40 110-24" stroke="#f5e1b8" stroke-width="5"/>
+      <path d="M190 270c30-28 66-32 90-20" stroke="#f5e1b8" stroke-width="5"/>
+      <g stroke="#d9a54a" stroke-width="2"><path d="M300 70l-26 70"/><path d="M290 84l-16 6M296 98l-18 6M302 112l-18 6M284 80l4 14M290 94l4 14M282 108l2 14"/></g>
+    </svg></div>
+</header>
+<div class="special"><b>This week: pumpkin loaf is back.</b><span>Saturdays only, until it's gone.</span></div>
+<section class="menu" id="menu">
+  <h2>Today's bake</h2>
+  <div class="cols">
+    <p class="cat">Bread</p>
+    <div><div class="item"><h3>Country sourdough</h3><span class="dots"></span><span class="p">$9</span></div><p class="desc">48-hour ferment, dark crust.</p></div>
+    <div><div class="item"><h3>Seeded rye</h3><span class="dots"></span><span class="p">$10</span></div><p class="desc">Sunflower, flax and caraway.</p></div>
+    <p class="cat">Pastry</p>
+    <div><div class="item"><h3>Cinnamon knot</h3><span class="dots"></span><span class="p">$4.5</span></div><p class="desc">Brown butter and cardamom.</p></div>
+    <div><div class="item"><h3>Ham &amp; cheddar scone</h3><span class="dots"></span><span class="p">$5</span></div><p class="desc">Sharp white cheddar, chives.</p></div>
+    <p class="cat">Coffee</p>
+    <div><div class="item"><h3>Drip coffee</h3><span class="dots"></span><span class="p">$3</span></div></div>
+    <div><div class="item"><h3>Honey latte</h3><span class="dots"></span><span class="p">$5.5</span></div></div>
+  </div>
+</section>
+<section class="visit" id="visit">
+  <div><h2>Come by.</h2>
+    <ul class="hours" id="hours"><li><span>Monday</span><span>Closed</span></li><li><span>Tue – Fri</span><span>7 am – 3 pm</span></li><li><span>Saturday</span><span>7 am – 2 pm</span></li><li><span>Sunday</span><span>8 am – 1 pm</span></li></ul>
+  </div>
+  <div class="map"><span>Map goes here · example only</span></div>
+</section>
+<footer><span>Hearth &amp; Hay Bakehouse · example mock-up</span><span>Site by Charles Leone</span></footer>
+<script src="watermark.js" data-label="PREVIEW — Charles Leone" data-badge="Mock-up by Charles Leone · Not for publication"></script>
+</body>
+</html>

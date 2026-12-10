@@ -3,221 +3,81 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Charles Leone — Websites for Fayetteville businesses</title>
-<meta name="description" content="Charles Leone designs and builds websites for local businesses in Fayetteville, NC. Your site is built first as a free mock-up. You only pay if you want it.">
-<meta property="og:title" content="Charles Leone — Websites for Fayetteville businesses">
-<meta property="og:description" content="Your website, built first as a free mock-up. You only pay if you want it.">
-<meta property="og:image" content="img/leone-university-desktop.webp">
+<script>document.documentElement.className='js'</script>
+<title>Charles Leone — Websites for Fayetteville businesses. Free mock-up first.</title>
+<meta name="description" content="A one-person web studio in Fayetteville, NC. I build your website first as a free mock-up. You only pay if you want it. Sites from $149, no contract lock-in.">
 <meta name="theme-color" content="#0b0a09">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/inteloasis-desktop.webp">
-<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Charles Leone — Websites for Fayetteville businesses. Free mock-up first.">
+<meta property="og:description" content="A one-person web studio in Fayetteville, NC. I build your website first as a free mock-up. You only pay if you want it. Sites from $149, no contract lock-in.">
+<meta property="og:image" content="[SITE URL]/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/Fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/InstrumentSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<link rel="preload" as="image" href="img/inteloasis-poster.webp">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Charles Leone \u2014 Web Studio", "description": "Websites for local businesses in Fayetteville, NC. Free mock-up first; pay only if you want it.", "areaServed": {"@type": "City", "name": "Fayetteville", "containedInPlace": {"@type": "State", "name": "North Carolina"}}, "address": {"@type": "PostalAddress", "addressLocality": "Fayetteville", "addressRegion": "NC", "addressCountry": "US"}, "founder": {"@type": "Person", "name": "Charles Leone"}, "url": "[SITE URL]/", "priceRange": "$149\u2013$749"}</script>
 </head>
 <body>
-<a class="skip" href="#work">Skip to the work</a>
-
-<header class="bar" id="top">
-  <a class="mark" href="#top" aria-label="Charles Leone, home"><span class="mark-name">Charles Leone</span><span class="mark-sub">Websites · Fayetteville, NC</span></a>
-  <nav aria-label="Main">
-    <a href="#work">Work</a>
-    <a href="#demo">How it works</a>
-    <a href="#prices">Prices</a>
-    <a href="#care">Care plans</a>
-    <a class="bar-cta" href="#contact">Free mock-up</a>
-  </nav>
+<div class="curtain cover" aria-hidden="true"><span class="curtain-mark">Charles Leone</span></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="mark" href="" aria-label="Charles Leone, home"><span class="mark-name">Charles Leone</span><span class="mark-sub">Web studio · Fayetteville, NC</span></a>
+  <nav class="nav" aria-label="Main"><a href="work/">Work</a><a href="how-it-works/">How it works</a><a href="pricing/">Pricing</a><a class="cta" href="start/">Get my free mock-up</a></nav>
+  <button class="menu-btn" aria-expanded="false" aria-controls="menu"><span class="mtxt">Menu</span><i></i></button>
 </header>
-
-<main>
-<!-- HERO -->
+<div class="menu" id="menu" aria-hidden="true">
+  <ol><li><a href="">Home<small>01</small></a></li><li><a href="work/">Work<small>02</small></a></li><li><a href="how-it-works/">How it works<small>03</small></a></li><li><a href="pricing/">Pricing<small>04</small></a></li><li><a href="start/">Free mock-up<small>05</small></a></li></ol>
+  <a class="btn" href="start/"><span>Get a free mock-up of your website</span><span class="arr">→</span></a>
+  <p class="menu-foot">Charles Leone · one-person web studio · Fayetteville, NC</p>
+</div>
+<main id="main">
 <section class="hero" aria-labelledby="hero-h">
-  <canvas class="field" id="field" aria-hidden="true"></canvas>
-  <div class="hero-inner">
-    <div class="hero-copy">
-      <p class="eyebrow r">Charles Leone · Web designer in Fayetteville, North Carolina</p>
-      <h1 id="hero-h" class="r">I build your website first.<br>You pay only if you love it.</h1>
-      <p class="lede r">I'm a one-person studio in Fayetteville, building toward a full team with real, human customer support. It starts with websites and serving my community. I build your mock-up free, and you only pay if you want it.</p>
-      <div class="hero-actions r">
-        <a class="btn" href="#contact">Get a free mock-up of your website <span aria-hidden="true">→</span></a>
-        <a class="link" href="#work">See sites I've built</a>
-      </div>
-    </div>
-    <div class="stack" id="stack" aria-hidden="true">
-      <img class="s s1" src="img/leone-university-desktop.webp" alt="" width="1440" height="900">
-      <img class="s s2" src="img/lowdro-desktop.webp" alt="" width="1440" height="900">
-      <img class="s s3" src="img/herownhouse-desktop.webp" alt="" width="1440" height="900">
-      <img class="s s4" src="img/inteloasis-desktop.webp" alt="" width="1440" height="900" fetchpriority="high">
-    </div>
+  <canvas class="field" aria-hidden="true"></canvas><svg class="river" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 300 C 140 250, 260 360, 420 320 S 680 210, 820 260 S 1060 380, 1200 300 S 1380 240, 1460 270"/><text x="1080" y="372">Cape Fear River</text></svg>
+  <div class="stage" id="stage" aria-hidden="true"><div class="card" data-pos="0"><div class="card-in"><video muted loop playsinline preload="metadata" poster="img/inteloasis-poster.webp" data-src="media/inteloasis-sm.mp4"></video></div><span class="card-label">IntelOasis · inteloasis.com</span></div><div class="card" data-pos="1"><div class="card-in"><video muted loop playsinline preload="none" poster="img/lifequest-poster.webp" data-src="media/lifequest-sm.mp4"></video></div><span class="card-label">LifeQuest · charlesanthonyleone.github.io/lifequest</span></div><div class="card" data-pos="2"><div class="card-in"><video muted loop playsinline preload="none" poster="img/rnrexcavation-poster.webp" data-src="media/rnrexcavation-sm.mp4"></video></div><span class="card-label">R&amp;R Excavation · rnrexcavation.com</span></div><div class="card" data-pos="3"><div class="card-in"><video muted loop playsinline preload="none" poster="img/scavengia-poster.webp" data-src="media/scavengia-sm.mp4"></video></div><span class="card-label">Scavengia · scavengia.com</span></div></div>
+  <div class="hero-copy">
+    <p class="kicker">Charles Leone · Web studio · Fayetteville, NC</p>
+    <h1 id="hero-h" style="margin-top:22px"><span class="line"><span>I build your</span></span><span class="line"><span>website first.</span></span><span class="line"><span><em>You pay only</em></span></span><span class="line"><span><em>if you want it.</em></span></span></h1>
+    <div class="hero-rule"></div>
+    <p class="hero-lede">I'm a one-person studio in Fayetteville, building toward a full team with real, human support. It starts with websites for the businesses in my community.</p>
+    <div class="hero-actions"><a class="btn" href="start/"><span>Get a free mock-up of your website</span><span class="arr">→</span></a><a class="tlink" href="work/">See the work</a></div>
   </div>
-  <a class="scroll-cue" href="#work" aria-label="Scroll to the work"><span></span></a>
+  <div class="hero-dots" role="group" aria-label="Featured sites"><button aria-label="Show IntelOasis"><i></i></button><button aria-label="Show LifeQuest"><i></i></button><button aria-label="Show R&amp;R Excavation"><i></i></button><button aria-label="Show Scavengia"><i></i></button></div>
 </section>
-
-<!-- WORK -->
-<section id="work" class="work-intro" aria-labelledby="work-h">
+<div class="wrap head"><span class="kicker rv">Selected work</span><h2 class="rv">Every site, its own world.</h2><p class="rv">These are my own projects, each designed and built by me from a blank page, and every one is live. Hover a screen to light it up, or open one for the full story.</p></div>
+<section class="world w-rr" data-world aria-label="R&amp;R Excavation"><div class="world-pin"><canvas class="field rr-field" aria-hidden="true"></canvas><div class="laser" aria-hidden="true"><span></span></div><div class="world-inner"><div class="copy"><span class="kicker rv">Excavation &amp; grading · Charlotte area</span><h3 class="rv">R&amp;R Excavation</h3><p class="w-line rv">A grading and drainage company site: bold slab type, gold on deep navy, real job photos and a free-quote button on every screen. Tagline: "The company that always levels with you."</p><p class="w-meta rv">Design · Build · Copy structure · Custom domain</p><div class="w-links rv"><a class="tlink" href="work/rnrexcavation/">See the project →</a><a class="tlink" href="https://rnrexcavation.com/" target="_blank" rel="noopener">Visit live site ↗<span class="vh"> (opens in a new tab)</span></a></div></div><div class="shots" style="position:relative"><figure class="screen"><div class="screen-in"><video muted loop playsinline preload="none" poster="img/rnrexcavation-poster.webp" data-lazy data-src="media/rnrexcavation-sm.mp4" aria-label="Screen recording of the R&amp;R Excavation homepage scrolling"></video><span class="sheen"></span></div></figure><figure class="phone"><img src="img/rnrexcavation-mobile-300.webp" srcset="img/rnrexcavation-mobile-300.webp 300w, img/rnrexcavation-mobile.webp 600w" sizes="(max-width:900px) 32vw, 15vw" alt="R&amp;R Excavation homepage on a phone" loading="lazy" width="600" height="1299"></figure></div></div></div></section><section class="world w-io" data-world aria-label="IntelOasis"><div class="world-pin"><div class="world-bg"><img src="img/io-land-1920.webp" srcset="img/io-land-900.webp 900w, img/io-land-1920.webp 1920w" sizes="100vw" alt="" loading="lazy"></div><div class="world-shade"></div><canvas class="stars" data-particles="stars" aria-hidden="true"></canvas><div class="world-inner"><div class="copy"><span class="kicker rv">Research library · Night-desert world</span><h3 class="rv">IntelOasis</h3><p class="w-line rv">An ideas and research library. A moonlit desert oasis opens into a calm, long-form reading layout built for a lot of writing.</p><p class="w-meta rv">Design · Build · Content structure · Custom domain</p><div class="w-links rv"><a class="tlink" href="work/inteloasis/">See the project →</a><a class="tlink" href="https://inteloasis.com/" target="_blank" rel="noopener">Visit live site ↗<span class="vh"> (opens in a new tab)</span></a></div></div><div class="shots" style="position:relative"><figure class="screen"><div class="screen-in"><video muted loop playsinline preload="none" poster="img/inteloasis-poster.webp" data-lazy data-src="media/inteloasis-sm.mp4" aria-label="Screen recording of the IntelOasis homepage scrolling"></video><span class="sheen"></span></div></figure><figure class="phone"><img src="img/inteloasis-mobile-300.webp" srcset="img/inteloasis-mobile-300.webp 300w, img/inteloasis-mobile.webp 600w" sizes="(max-width:900px) 32vw, 15vw" alt="IntelOasis homepage on a phone" loading="lazy" width="600" height="1299"></figure></div></div></div></section><section class="world w-lu" data-world aria-label="Leone University"><div class="world-pin"><svg class="skyline" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
+<path class="fillp" d="M0 330 L120 300 L210 318 L330 250 L420 280 L520 210 L610 262 L700 236 L800 288 L905 200 L1010 252 L1110 226 L1220 284 L1330 240 L1440 270 L1440 400 L0 400Z"/>
+<path d="M0 330 L120 300 L210 318 L330 250 L420 280 L520 210 L610 262 L700 236 L800 288 L905 200 L1010 252 L1110 226 L1220 284 L1330 240 L1440 270"/>
+<path d="M0 360 L160 340 L300 352 L460 320 L620 344 L780 318 L940 340 L1100 312 L1260 338 L1440 322"/>
+<path d="M1040 300 L1120 262 L1200 300 Z M1050 300 L1050 360 M1074 300 L1074 360 M1098 300 L1098 360 M1122 300 L1122 360 M1146 300 L1146 360 M1170 300 L1170 360 M1190 300 L1190 360 M1036 360 L1204 360 M1030 368 L1210 368"/>
+</svg><div class="world-inner"><div class="copy"><span class="kicker rv">Nonprofit institute · Classical gold</span><h3 class="rv">Leone University</h3><p class="w-line rv">A nonprofit learning institute with a quiet, classical feel: serif type, gold on black, and a mountain skyline at dusk.</p><p class="w-meta rv">Design · Build · Hosting setup · Custom domain</p><div class="w-links rv"><a class="tlink" href="work/leone-university/">See the project →</a><a class="tlink" href="https://leoneuniversity.org/" target="_blank" rel="noopener">Visit live site ↗<span class="vh"> (opens in a new tab)</span></a></div></div><div class="shots" style="position:relative"><figure class="screen"><div class="screen-in"><video muted loop playsinline preload="none" poster="img/leone-university-poster.webp" data-lazy data-src="media/leone-university-sm.mp4" aria-label="Screen recording of the Leone University homepage scrolling"></video><span class="sheen"></span></div></figure><figure class="phone"><img src="img/leone-university-mobile-300.webp" srcset="img/leone-university-mobile-300.webp 300w, img/leone-university-mobile.webp 600w" sizes="(max-width:900px) 32vw, 15vw" alt="Leone University homepage on a phone" loading="lazy" width="600" height="1299"></figure></div></div></div></section><section class="world w-hoh" data-world aria-label="HerOwnHouse"><div class="world-pin"><div class="world-bg"><img src="img/hoh-estate-1920.webp" srcset="img/hoh-estate-900.webp 900w, img/hoh-estate-1920.webp 1920w" sizes="100vw" alt="" loading="lazy"></div><div class="world-shade"></div><canvas class="snow" data-particles="snow" aria-hidden="true"></canvas><div class="garland" aria-hidden="true"></div><div class="world-inner"><div class="copy"><span class="kicker rv">Agency landing page · Winter village</span><h3 class="rv">HerOwnHouse</h3><p class="w-line rv">An agency landing page staged as a winter village at the North Pole, framed by candy-cane pillars and a swaying pine garland.</p><p class="w-meta rv">Art direction · Design · Build</p><div class="w-links rv"><a class="tlink" href="work/herownhouse/">See the project →</a><a class="tlink" href="https://charlesanthonyleone.github.io/herownhouse/" target="_blank" rel="noopener">Visit live site ↗<span class="vh"> (opens in a new tab)</span></a></div></div><div class="shots" style="position:relative"><figure class="screen"><div class="screen-in"><video muted loop playsinline preload="none" poster="img/herownhouse-poster.webp" data-lazy data-src="media/herownhouse-sm.mp4" aria-label="Screen recording of the HerOwnHouse homepage scrolling"></video><span class="sheen"></span></div></figure><figure class="phone"><img src="img/herownhouse-mobile-300.webp" srcset="img/herownhouse-mobile-300.webp 300w, img/herownhouse-mobile.webp 600w" sizes="(max-width:900px) 32vw, 15vw" alt="HerOwnHouse homepage on a phone" loading="lazy" width="600" height="1299"></figure></div></div></div></section>
+<section class="more"><div class="wrap"><div class="more-head"><h2 class="rv">And there's more.</h2><p class="rv">Every one my own project, every one live. Swipe or scroll sideways.</p></div></div><ul class="strip"><li class="rv"><a href="work/lifequest/"><span class="mimg"><img src="img/lifequest-desktop-720.webp" alt="LifeQuest homepage" loading="lazy" width="720" height="450"></span><span class="mname">LifeQuest <i>→</i></span><span class="mline">Real-life skill app · Game-style landing</span></a></li><li class="rv"><a href="work/scavengia/"><span class="mimg"><img src="img/scavengia-desktop-720.webp" alt="Scavengia homepage" loading="lazy" width="720" height="450"></span><span class="mname">Scavengia <i>→</i></span><span class="mline">Real-world hunt game · 3D Earth</span></a></li><li class="rv"><a href="work/tapback/"><span class="mimg"><img src="img/tapback-desktop-720.webp" alt="Tapback homepage" loading="lazy" width="720" height="450"></span><span class="mname">Tapback <i>→</i></span><span class="mline">Budgeting app · Glass and neon</span></a></li><li class="rv"><a href="work/remote-robotics/"><span class="mimg"><img src="img/remote-robotics-desktop-720.webp" alt="Remote Robotics homepage" loading="lazy" width="720" height="450"></span><span class="mname">Remote Robotics <i>→</i></span><span class="mline">Robotics R&amp;D · Declassified briefing</span></a></li><li class="rv"><a href="https://polivitalis.org/" target="_blank" rel="noopener"><span class="mimg"><img src="img/polivitalis-desktop-720.webp" alt="Polivitalis homepage" loading="lazy" width="720" height="450"></span><span class="mname">Polivitalis <i>↗</i></span><span class="mline">An ecology institute that starts on a 5-acre Highland cow and honeybee homestead in Fayetteville.</span><span class="vh"> (opens in a new tab)</span></a></li><li class="rv"><a href="https://blesshalo.com/" target="_blank" rel="noopener"><span class="mimg"><img src="img/blesshalo-desktop-720.webp" alt="Bless Halo homepage" loading="lazy" width="720" height="450"></span><span class="mname">Bless Halo <i>↗</i></span><span class="mline">A Halo gaming community styled as a private military company, with holographic type and a sci-fi skyline.</span><span class="vh"> (opens in a new tab)</span></a></li><li class="rv"><a href="https://xatmarket.com/" target="_blank" rel="noopener"><span class="mimg"><img src="img/xatmarket-desktop-720.webp" alt="XatMarket homepage" loading="lazy" width="720" height="450"></span><span class="mname">XatMarket <i>↗</i></span><span class="mline">A services hub for Xat chat communities, with a live chat embedded on a moonlit beach.</span><span class="vh"> (opens in a new tab)</span></a></li><li class="rv"><a href="https://lowdro.com/" target="_blank" rel="noopener"><span class="mimg"><img src="img/lowdro-desktop-720.webp" alt="LowDro homepage" loading="lazy" width="720" height="450"></span><span class="mname">LowDro <i>↗</i></span><span class="mline">A members' club and community site: neon on black, drifting particles and a live ticker.</span><span class="vh"> (opens in a new tab)</span></a></li></ul></section>
+<section class="offer">
   <div class="wrap">
-    <p class="sec-num r">01</p>
-    <h2 id="work-h" class="r">The work</h2>
-    <p class="sec-lede r">Four live sites I designed and built from scratch. Hover a screen to travel down the real page. On a phone, it scrolls by itself.</p>
+    <span class="kicker rv">The offer</span>
+    <h2 class="rv">Your site, built first. Free.</h2>
+    <p class="rv">Tell me about your business and I'll build a real, working mock-up with a watermark on it. If you want it, sites start at $149, or $129 if you say yes within 7 days. No contract lock-in.</p>
+    <div class="acts rv"><a class="btn" href="start/"><span>Get my free mock-up</span><span class="arr">→</span></a><a class="tlink" href="how-it-works/">Watch how it works</a><a class="tlink" href="pricing/">See every price</a></div>
+    <div class="honest rv"><b>Who you're dealing with.</b><span>Me, Charles: one person, local, answering my own email. I'm growing this into a full team with real human support, and every site I build now is part of that.</span></div>
   </div>
 </section>
-
-<article class="proj p-io" aria-labelledby="p1">
-  <div class="proj-grid">
-    <div class="proj-text">
-      <p class="proj-idx r">01 / 04</p>
-      <h3 id="p1" class="r">IntelOasis</h3>
-      <p class="proj-line r">An ideas and research library. A moonlit desert oasis opens into a long, calm reading layout built for big amounts of writing.</p>
-      <p class="proj-meta r">Design · Build · Content structure · Custom domain</p>
-      <a class="visit r" href="https://inteloasis.com/" target="_blank" rel="noopener">Visit live site <span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="proj-media">
-      <figure class="screen r" data-tilt>
-        <div class="screen-view"><img class="pan" src="img/inteloasis-full.webp" alt="Full homepage of inteloasis.com" loading="lazy" width="960" height="4800"></div>
-        <figcaption>inteloasis.com</figcaption>
-      </figure>
-      <figure class="phone r"><img src="img/inteloasis-mobile.webp" alt="IntelOasis on a phone" loading="lazy" width="600" height="1299"></figure>
-    </div>
-  </div>
-</article>
-<article class="proj p-lu flip" aria-labelledby="p2">
-  <div class="proj-grid">
-    <div class="proj-text">
-      <p class="proj-idx r">02 / 04</p>
-      <h3 id="p2" class="r">Leone University</h3>
-      <p class="proj-line r">A nonprofit learning institute with a quiet, classical feel: classical serif type, gold on black, and a mountain skyline at dusk.</p>
-      <p class="proj-meta r">Design · Build · Hosting setup · Custom domain</p>
-      <a class="visit r" href="https://leoneuniversity.org/" target="_blank" rel="noopener">Visit live site <span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="proj-media">
-      <figure class="screen r" data-tilt>
-        <div class="screen-view"><img class="pan" src="img/leone-university-full.webp" alt="Full homepage of leoneuniversity.org" loading="lazy" width="960" height="3527"></div>
-        <figcaption>leoneuniversity.org</figcaption>
-      </figure>
-      <figure class="phone r"><img src="img/leone-university-mobile.webp" alt="Leone University on a phone" loading="lazy" width="600" height="1299"></figure>
-    </div>
-  </div>
-</article>
-<article class="proj p-hoh" aria-labelledby="p3">
-  <div class="proj-grid">
-    <div class="proj-text">
-      <p class="proj-idx r">03 / 04</p>
-      <h3 id="p3" class="r">HerOwnHouse</h3>
-      <p class="proj-line r">An agency landing page staged as a winter village at the North Pole, with candy-cane pillars and a swaying pine garland.</p>
-      <p class="proj-meta r">Art direction · Design · Build</p>
-      <a class="visit r" href="https://charlesanthonyleone.github.io/herownhouse/" target="_blank" rel="noopener">Visit live site <span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="proj-media">
-      <figure class="screen r" data-tilt>
-        <div class="screen-view"><img src="img/herownhouse-desktop.webp" alt="HerOwnHouse homepage: a snowy village at night" loading="lazy" width="1440" height="900"></div>
-        <figcaption>herownhouse</figcaption>
-      </figure>
-      <figure class="phone r"><img src="img/herownhouse-mobile.webp" alt="HerOwnHouse on a phone" loading="lazy" width="600" height="1299"></figure>
-    </div>
-  </div>
-</article>
-<article class="proj p-ld flip" aria-labelledby="p4">
-  <div class="proj-grid">
-    <div class="proj-text">
-      <p class="proj-idx r">04 / 04</p>
-      <h3 id="p4" class="r">LowDro</h3>
-      <p class="proj-line r">A members' club and community site: neon on black, drifting particles, a live ticker, and a forum, cookbook and shop built in.</p>
-      <p class="proj-meta r">Design · Build · Members area · Custom domain</p>
-      <a class="visit r" href="https://lowdro.com/" target="_blank" rel="noopener">Visit live site <span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="proj-media">
-      <figure class="screen r" data-tilt>
-        <div class="screen-view"><img class="pan" src="img/lowdro-full.webp" alt="Full homepage of lowdro.com" loading="lazy" width="960" height="3511"></div>
-        <figcaption>lowdro.com</figcaption>
-      </figure>
-      <figure class="phone r"><img src="img/lowdro-mobile.webp" alt="LowDro on a phone" loading="lazy" width="600" height="1299"></figure>
-    </div>
-  </div>
-</article>
-
-<!-- FREE MOCK-UP -->
-<section id="demo" class="demo" aria-labelledby="demo-h">
-  <div class="wrap">
-    <p class="sec-num r">02</p>
-    <h2 id="demo-h" class="r">A free mock-up of your website.</h2>
-    <p class="sec-lede r">You shouldn't have to pay for a website before you've seen it. So I build it first, free, with a watermark on it. No obligation. You only pay if you want it.</p>
-    <ol class="steps">
-      <li class="r"><span class="step-n">1</span><h3>Tell me about your business</h3><p>Your name, what you do, your hours, and any photos or links you already have. One email is enough.</p></li>
-      <li class="r"><span class="step-n">2</span><h3>I build your mock-up</h3><p>A real, working site for your business, watermarked until it's yours. No payment, no card, no contract.</p></li>
-      <li class="r"><span class="step-n">3</span><h3>Want it? Make it live.</h3><p>Pick a plan below and I put it live on your domain. Don't want it? Walk away and owe nothing.</p></li>
-    </ol>
-  </div>
-</section>
-
-<!-- PRICES -->
-<section id="prices" class="prices" aria-labelledby="prices-h">
-  <div class="wrap">
-    <p class="sec-num r">03</p>
-    <h2 id="prices-h" class="r">Plain prices.</h2>
-    <p class="sec-lede r">These are for display websites: the pages your customers see. You pay for your own domain name directly, usually about $12 a year, so it always belongs to you.</p>
-    <div class="rows">
-      <div class="row r"><div class="row-l"><h3>Free mock-up</h3><p>Your site, built and watermarked so you can see it before deciding. No obligation.</p></div><p class="price">$0</p></div>
-      <div class="row r"><div class="row-l"><h3>Essential</h3><p>Your mock-up made live and mobile-ready, plus up to 3 business email addresses, like hello@yourbusiness.com, forwarded to the inbox you already use.</p></div><p class="price">$129</p></div>
-      <div class="row r"><div class="row-l"><h3>Professional</h3><p>Up to 5 pages, a contact form, your Google Business Profile linked up, and basic SEO so Google understands what you do.</p></div><p class="price">$349</p></div>
-      <div class="row r"><div class="row-l"><h3>Premium</h3><p>Everything in Professional, plus an AI assistant on your site that answers customer questions using your business's own information, booking or menu links, and local SEO.</p></div><p class="price">$699</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- CARE PLANS -->
-<section id="care" class="care" aria-labelledby="care-h">
-  <div class="wrap">
-    <p class="sec-num r">04</p>
-    <h2 id="care-h" class="r">Keep it looked after.</h2>
-    <p class="sec-lede r">Optional monthly plans. Cancel any time.</p>
-    <div class="plans">
-      <div class="plan r"><h3>Care</h3><p class="plan-price">$49<small>/month</small></p><ul><li>Security updates</li><li>Backups</li><li>Small edits, like new hours or prices</li></ul></div>
-      <div class="plan r"><h3>Refresh</h3><p class="plan-price">$99<small>/month</small></p><ul><li>Everything in Care</li><li>A seasonal refresh of the look</li><li>Deal and promo banners</li></ul></div>
-      <div class="plan r"><h3>Growth</h3><p class="plan-price">$199<small>/month</small></p><ul><li>Everything in Refresh</li><li>A monthly SEO report</li><li>A redesign rotation every quarter</li><li>Priority support</li></ul></div>
-    </div>
-  </div>
-</section>
-
-<!-- BIGGER BUILDS -->
-<section id="custom" class="partner" aria-labelledby="partner-h">
-  <div class="partner-bg" aria-hidden="true"><span></span><span></span></div>
-  <div class="wrap">
-    <p class="sec-num r">05</p>
-    <h2 id="partner-h" class="r">Bigger builds</h2>
-    <div class="big">
-      <div class="big-item r">
-        <p class="big-label">Custom</p>
-        <p class="pp-big"><span>From</span> $1,200</p>
-        <p class="big-text">A fully custom design made from nothing for your brand, with custom photos and graphics, SEO and marketing.</p>
-      </div>
-      <div class="big-item r">
-        <p class="big-label">Accounts, payments and member systems</p>
-        <p class="pp-big"><span>Starting at</span> $5,000</p>
-        <p class="big-text">Backend builds (logins, economies, payments) involve real security work. By consultation: $150, credited toward the build.</p>
-      </div>
-    </div>
-    <a class="btn btn-light r" href="#contact">Talk about a bigger build <span aria-hidden="true">→</span></a>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact" class="contact" aria-labelledby="contact-h">
-  <canvas class="field field2" id="field2" aria-hidden="true"></canvas>
-  <div class="wrap contact-inner">
-    <p class="sec-num r">06</p>
-    <h2 id="contact-h" class="r">Get a free mock-up of your website</h2>
-    <p class="sec-lede r">Email me your business name and what you do. I'll reply and start on your mock-up. A real person reads every message: me.</p>
-    <a class="mail r" href="#contact" data-email="[CONTACT EMAIL]">[CONTACT EMAIL]</a>
-    <p class="contact-note r">Charles Leone · Fayetteville, North Carolina</p>
-  </div>
-</section>
-</main>
-
+<section class="cta-band"><canvas class="field" aria-hidden="true"></canvas><div class="wrap"><h2 class="rv">Get a free mock-up of your website.</h2><p class="rv">Tell me about your business. I'll build it first, free, and you only pay if you want it.</p><div class="acts rv"><a class="btn" href="start/"><span>Get my free mock-up</span><span class="arr">→</span></a><a class="tlink" href="pricing/">See prices</a></div></div></section></main>
 <footer class="foot">
-  <p>© <span id="yr">2026</span> Charles Leone. Every site shown was designed and built by me.</p>
-  <a href="#top">Back to top ↑</a>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><h2>Got a business in Fayetteville?</h2><p class="coords">35.05° N · 78.88° W · Cape Fear River country</p>
+        <p style="margin-top:28px"><a class="btn" href="start/"><span>Get a free mock-up of your website</span><span class="arr">→</span></a></p></div>
+      <div><p class="kicker">Pages</p><ul><li><a href="">Home</a></li><li><a href="work/">Work</a></li><li><a href="how-it-works/">How it works</a></li><li><a href="pricing/">Pricing</a></li><li><a href="start/">Free mock-up</a></li></ul></div>
+      <div><p class="kicker">Work</p><ul><li><a href="work/rnrexcavation/">R&amp;R Excavation</a></li><li><a href="work/inteloasis/">IntelOasis</a></li><li><a href="work/lifequest/">LifeQuest</a></li><li><a href="work/scavengia/">Scavengia</a></li><li><a href="work/leone-university/">Leone University</a></li><li><a href="work/tapback/">Tapback</a></li><li><a href="work/herownhouse/">HerOwnHouse</a></li><li><a href="work/remote-robotics/">Remote Robotics</a></li><li><a href="demo-kit/example.html">Example mock-up</a></li></ul></div>
+    </div>
+    <div class="small"><span>© <span class="yr">2026</span> Charles Leone. Every site shown is my own project, designed and built by me.</span><a class="tlink" href="#main">Back to top ↑</a></div>
+  </div>
 </footer>
-
-<script src="main.js" defer></script>
+<div class="sticky-cta"><a class="btn" href="start/"><span>Get my free mock-up</span><span class="arr">→</span></a></div>
+<script src="js/config.js"></script>
+<script src="js/site.js" defer></script>
 </body>
 </html>

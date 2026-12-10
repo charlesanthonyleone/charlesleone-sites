@@ -1,0 +1,317 @@
+/* Charles Leone studio site — no dependencies */
+(() => {
+  const d = document, root = d.documentElement, W = window;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const small = () => innerWidth < 900;
+  const $ = (s, el = d) => el.querySelector(s), $$ = (s, el = d) => [...el.querySelectorAll(s)];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const CFG = W.SITE_CONFIG || { email: '[CONTACT EMAIL]' };
+
+  /* ---------- page curtain transitions ---------- */
+  const curtain = $('.curtain');
+  const lift = () => { if (!curtain) return; curtain.classList.remove('cover', 'down'); curtain.classList.add('up'); };
+  if (curtain) {
+    if (reduce) curtain.style.display = 'none';
+    else requestAnimationFrame(() => setTimeout(lift, 80));
+    W.addEventListener('pageshow', e => { if (e.persisted) lift(); });
+    d.addEventListener('click', e => {
+      const a = e.target.closest('a'); if (!a || reduce) return;
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (a.target && a.target !== '_self') return;
+      const href = a.getAttribute('href') || '';
+      if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:') || a.hasAttribute('download')) return;
+      const u = new URL(a.href, location.href);
+      if (u.origin !== location.origin) return;
+      if (u.pathname === location.pathname && u.hash) return;
+      e.preventDefault();
+      curtain.classList.remove('up'); curtain.classList.add('down');
+      void curtain.offsetWidth;
+      curtain.classList.remove('down'); curtain.classList.add('cover');
+      setTimeout(() => { location.href = u.href; }, 720);
+    });
+  }
+  const markLoaded = () => root.classList.add('loaded');
+  (d.fonts && d.fonts.ready ? d.fonts.ready : Promise.resolve()).then(() => setTimeout(markLoaded, reduce ? 0 : 250));
+  setTimeout(markLoaded, 1500);
+
+  /* ---------- header, menu, sticky CTA ---------- */
+  const bar = $('.bar');
+  const onScroll = () => {
+    bar && bar.classList.toggle('solid', scrollY > 30);
+    root.classList.toggle('show-sticky', scrollY > innerHeight * .75 && !root.classList.contains('no-sticky'));
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const mb = $('.menu-btn'), menu = $('#menu');
+  if (mb && menu) {
+    const set = open => {
+      root.classList.toggle('menu-open', open); mb.setAttribute('aria-expanded', open);
+      mb.querySelector('.mtxt').textContent = open ? 'Close' : 'Menu';
+      menu.setAttribute('aria-hidden', !open);
+      d.body.style.overflow = open ? 'hidden' : '';
+      if (open) setTimeout(() => { const f = menu.querySelector('a'); f && f.focus(); }, 300); else mb.focus();
+    };
+    mb.addEventListener('click', () => set(!root.classList.contains('menu-open')));
+    d.addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) set(false); });
+    menu.addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) set(false); });
+  }
+  $$('.yr').forEach(el => el.textContent = new Date().getFullYear());
+
+  /* ---------- reveals & count-ups ---------- */
+  const countUp = el => {
+    const to = +el.dataset.count, pre = el.dataset.pre || '', fmt = n => pre + Math.round(n).toLocaleString('en-US');
+    if (reduce) { el.firstChild.nodeValue = fmt(to); return; }
+    const t0 = performance.now(), dur = 1300;
+    const step = now => { const k = clamp((now - t0) / dur), e = 1 - Math.pow(1 - k, 4); el.firstChild.nodeValue = fmt(to * e); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    if (e.target.dataset.count) countUp(e.target);
+    io.unobserve(e.target);
+  }), { rootMargin: '0px 0px -8% 0px', threshold: .06 });
+  $$('.rv,.rv-mask,.rule,.head,[data-count]').forEach(el => io.observe(el));
+
+  /* ---------- contour field (marching squares on noise) ---------- */
+  const P = new Uint8Array(512); { const p = [...Array(256).keys()];
+    for (let i = 255; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [p[i], p[j]] = [p[j], p[i]]; }
+    for (let i = 0; i < 512; i++) P[i] = p[i & 255]; }
+  const fade = t => t * t * t * (t * (t * 6 - 15) + 10), lerp = (a, b, t) => a + t * (b - a);
+  const grad = (h, x, y, z) => { h &= 15; const u = h < 8 ? x : y, v = h < 4 ? y : (h === 12 || h === 14 ? x : z); return ((h & 1) ? -u : u) + ((h & 2) ? -v : v); };
+  const noise = (x, y, z) => {
+    const X = Math.floor(x) & 255, Y = Math.floor(y) & 255, Z = Math.floor(z) & 255;
+    x -= Math.floor(x); y -= Math.floor(y); z -= Math.floor(z);
+    const u = fade(x), v = fade(y), w = fade(z), A = P[X] + Y, AA = P[A] + Z, AB = P[A + 1] + Z, B = P[X + 1] + Y, BA = P[B] + Z, BB = P[B + 1] + Z;
+    return lerp(lerp(lerp(grad(P[AA], x, y, z), grad(P[BA], x - 1, y, z), u), lerp(grad(P[AB], x, y - 1, z), grad(P[BB], x - 1, y - 1, z), u), v),
+      lerp(lerp(grad(P[AA + 1], x, y, z - 1), grad(P[BA + 1], x - 1, y, z - 1), u), lerp(grad(P[AB + 1], x, y - 1, z - 1), grad(P[BB + 1], x - 1, y - 1, z - 1), u), v), w);
+  };
+  let scrollVel = 0, lastY = scrollY;
+  addEventListener('scroll', () => { scrollVel = Math.min(40, Math.abs(scrollY - lastY)); lastY = scrollY; }, { passive: true });
+  let mx = .7, my = .45;
+  if (fine) addEventListener('pointermove', e => { mx = e.clientX / innerWidth; my = e.clientY / innerHeight; }, { passive: true });
+  function contour(canvas, o) {
+    const ctx = canvas.getContext('2d'); let Wd, H, cols, rows, vals, cell, vis = true, t = Math.random() * 50, last = 0, boost = 0;
+    const size = () => {
+      const dpr = Math.min(devicePixelRatio || 1, small() ? 1.25 : 2); Wd = canvas.clientWidth; H = canvas.clientHeight;
+      canvas.width = Wd * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cell = small() ? 22 : 17; cols = Math.ceil(Wd / cell) + 1; rows = Math.ceil(H / cell) + 1; vals = new Float32Array(cols * rows);
+    };
+    const lv = [-.55, -.38, -.22, -.08, .06, .2, .34, .5, .66];
+    const draw = () => {
+      ctx.clearRect(0, 0, Wd, H); const sc = o.scale;
+      for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+        const x = i * cell, y = j * cell, dx = x / Wd - mx, dy = y / H - my;
+        vals[j * cols + i] = noise(x * sc, y * sc, t) + .5 * noise(x * sc * 2.1, y * sc * 2.1, t * 1.4) + Math.exp(-(dx * dx + dy * dy) * 9) * .35;
+      }
+      for (let L = 0; L < lv.length; L++) {
+        const th = lv[L]; ctx.beginPath();
+        for (let j = 0; j < rows - 1; j++) for (let i = 0; i < cols - 1; i++) {
+          const a = vals[j * cols + i], b = vals[j * cols + i + 1], c = vals[(j + 1) * cols + i + 1], e = vals[(j + 1) * cols + i];
+          const k = (a > th ? 8 : 0) | (b > th ? 4 : 0) | (c > th ? 2 : 0) | (e > th ? 1 : 0); if (k === 0 || k === 15) continue;
+          const x = i * cell, y = j * cell, T = [x + cell * (th - a) / (b - a), y], R = [x + cell, y + cell * (th - b) / (c - b)],
+            Bm = [x + cell * (th - e) / (c - e), y + cell], Lf = [x, y + cell * (th - a) / (e - a)];
+          const s = (p, q) => { ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); };
+          switch (k) { case 1: case 14: s(Lf, Bm); break; case 2: case 13: s(Bm, R); break; case 3: case 12: s(Lf, R); break;
+            case 4: case 11: s(T, R); break; case 6: case 9: s(T, Bm); break; case 7: case 8: s(Lf, T); break;
+            case 5: s(Lf, T); s(Bm, R); break; case 10: s(T, R); s(Lf, Bm); break; }
+        }
+        const hi = L === 4; ctx.strokeStyle = hi ? o.hi : o.color; ctx.lineWidth = hi ? 1.2 : .8; ctx.stroke();
+      }
+    };
+    const loop = now => {
+      if (vis && now - last > (small() ? 50 : 33)) { boost = Math.max(boost * .9, scrollVel * .0009); scrollVel *= .85; t += o.speed + boost; draw(); last = now; }
+      requestAnimationFrame(loop);
+    };
+    size(); addEventListener('resize', () => { size(); draw(); });
+    new IntersectionObserver(es => vis = es[0].isIntersecting).observe(canvas);
+    draw(); if (!reduce) requestAnimationFrame(loop);
+  }
+  $$('canvas.field').forEach(c => contour(c, { scale: .0022, speed: .003, color: 'rgba(216,178,106,.15)', hi: 'rgba(216,178,106,.42)' }));
+  $$('.river path').forEach(p => p.style.setProperty('--len', Math.ceil(p.getTotalLength())));
+
+  /* ---------- particles: stars / snow / neon ---------- */
+  function particles(canvas, mode) {
+    const ctx = canvas.getContext('2d'); let Wd, H, ps = [], vis = false;
+    const N = { stars: 140, snow: 120, neon: 70 }[mode] * (small() ? .5 : 1);
+    const cols = ['#3be37f', '#f5c542', '#c46bff', '#ff5ca8', '#5cc8ff'];
+    const make = init => ({ x: Math.random() * Wd, y: init ? Math.random() * H : (mode === 'snow' ? -10 : Math.random() * H),
+      r: mode === 'stars' ? Math.random() * 1.3 + .2 : mode === 'snow' ? Math.random() * 2.4 + .6 : Math.random() * 1.8 + .6,
+      v: mode === 'snow' ? Math.random() * .6 + .3 : Math.random() * .15 + .03, a: Math.random() * 6.28, c: cols[(Math.random() * cols.length) | 0] });
+    const size = () => { const dpr = Math.min(devicePixelRatio || 1, 2); Wd = canvas.clientWidth; H = canvas.clientHeight; canvas.width = Wd * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ps = Array.from({ length: N }, () => make(true)); };
+    const frame = () => {
+      ctx.clearRect(0, 0, Wd, H);
+      for (const p of ps) {
+        p.a += .02;
+        if (mode === 'snow') { p.y += p.v; p.x += Math.sin(p.a) * .4; if (p.y > H + 10) Object.assign(p, make(false)); ctx.fillStyle = 'rgba(255,255,255,.8)'; }
+        else if (mode === 'stars') { p.x -= p.v; if (p.x < -2) p.x = Wd + 2; ctx.fillStyle = `rgba(230,228,255,${.35 + .45 * Math.sin(p.a)})`; }
+        else { p.y -= p.v * 2; if (p.y < -4) p.y = H + 4; ctx.fillStyle = p.c; ctx.shadowColor = p.c; ctx.shadowBlur = 8; }
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+      }
+      ctx.shadowBlur = 0;
+    };
+    const loop = () => { if (vis) frame(); requestAnimationFrame(loop); };
+    size(); addEventListener('resize', size);
+    new IntersectionObserver(es => vis = es[0].isIntersecting).observe(canvas);
+    frame(); if (!reduce) requestAnimationFrame(loop);
+  }
+  $$('canvas[data-particles]').forEach(c => particles(c, c.dataset.particles));
+
+  /* ---------- lazy videos: play only when visible ---------- */
+  const vio = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { if (!v.src && v.dataset.src) v.src = v.dataset.src; if (!reduce) v.play().catch(() => {}); }
+    else v.pause();
+  }), { threshold: .2 });
+  $$('video[data-lazy]').forEach(v => vio.observe(v));
+
+  /* ---------- hero: cycling stage ---------- */
+  const stage = $('#stage');
+  if (stage) {
+    const cards = $$('.card', stage), dots = $$('.hero-dots button'); let front = 0, timer, heroVis = true;
+    const DUR = 6000;
+    const place = () => {
+      cards.forEach((c, i) => {
+        const pos = (i - front + cards.length) % cards.length; c.dataset.pos = pos;
+        const v = $('video', c);
+        if (v) { if (pos === 0 && heroVis && !reduce) { if (!v.src) v.src = v.dataset.src; v.currentTime = 0; v.play().catch(() => {}); } else v.pause(); }
+      });
+      dots.forEach((b, i) => { b.classList.toggle('on', i === front); b.setAttribute('aria-pressed', i === front); });
+    };
+    const next = () => { front = (front + 1) % cards.length; place(); };
+    const run = () => { clearInterval(timer); if (!reduce && heroVis) timer = setInterval(next, DUR); };
+    dots.forEach((b, i) => b.addEventListener('click', () => { front = i; place(); run(); }));
+    stage.style.setProperty('--dur', DUR + 'ms'); dots.forEach(b => b.style.setProperty('--dur', DUR + 'ms'));
+    new IntersectionObserver(es => { heroVis = es[0].isIntersecting; place(); run(); }).observe(stage);
+    d.addEventListener('visibilitychange', () => { if (d.hidden) clearInterval(timer); else run(); });
+    place(); run();
+    if (!reduce) {
+      let rx = 0, ry = 0, tx = 0, ty = 0, running = false;
+      const tick = () => { rx += (tx - rx) * .07; ry += (ty - ry) * .07; stage.style.transform = (small() ? 'rotate(-4deg) ' : 'translateY(-46%) ') + `rotateY(${rx * 7}deg) rotateX(${-ry * 5}deg)`;
+        if (Math.abs(tx - rx) + Math.abs(ty - ry) > .001 && heroVis) requestAnimationFrame(tick); else running = false; };
+      const kick = () => { if (!running) { running = true; requestAnimationFrame(tick); } };
+      if (fine) addEventListener('pointermove', e => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; kick(); }, { passive: true });
+      W.addEventListener('cl-gyro', e => { tx = e.detail.x; ty = e.detail.y; kick(); });
+    }
+  }
+
+  /* ---------- staged worlds: scroll-driven depth ---------- */
+  const worlds = $$('[data-world]');
+  const skyl = $$('.skyline path:not(.fillp)'); skyl.forEach(p => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = reduce ? 0 : L; p._L = L; });
+  const bp = $$('.blueprint [data-draw]'); bp.forEach(p => { const L = p.getTotalLength ? p.getTotalLength() : 1000; p.style.strokeDasharray = L; p.style.strokeDashoffset = reduce ? 0 : L; p._L = L; });
+  const prog = el => { const r = el.getBoundingClientRect(); return clamp((innerHeight - r.top) / (r.height + innerHeight)); };
+  const worldFrame = () => {
+    for (const w of worlds) {
+      const r = w.getBoundingClientRect(); if (r.bottom < -50 || r.top > innerHeight + 50) continue;
+      const p = prog(w), c = p - .5; // -0.5..0.5
+      const bg = $('.world-bg', w), sc = $('.screen', w), ph = $('.phone', w), cp = $('.copy', w);
+      if (bg) bg.style.transform = `translate3d(0,${c * -80}px,0) scale(${1.06 - Math.abs(c) * .06})`;
+      if (!small()) {
+        if (sc) sc.style.setProperty('--depth', `${(1 - Math.abs(c) * 1.4).toFixed(3)}`), sc.style.translate = `0 ${c * 60}px`, sc.style.scale = `${(1 - Math.max(0, c) * .12).toFixed(3)}`;
+        if (ph) ph.style.translate = `0 ${c * -170}px`;
+        if (cp) cp.style.translate = `${c * -50}px 0`;
+      } else if (ph) ph.style.translate = `0 ${c * -60}px`;
+      $$('.skyline path:not(.fillp)', w).forEach(s => s.style.strokeDashoffset = s._L * (1 - clamp(p * 2.2 - .2)));
+    }
+    const bg2 = $('.bigger'); if (bg2 && bp.length) { const p = clamp(prog(bg2) * 1.7 - .1); bp.forEach((s, i) => s.style.strokeDashoffset = s._L * (1 - clamp(p * 1.3 - i * .015))); }
+  };
+  if (!reduce && (worlds.length || bp.length)) { let q = false; addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(() => { worldFrame(); q = false; }); } }, { passive: true }); worldFrame(); addEventListener('resize', worldFrame); }
+
+  /* ---------- screens: pointer light + tilt ---------- */
+  $$('.screen').forEach(s => {
+    if (!fine || reduce) return;
+    s.addEventListener('pointermove', e => {
+      const r = s.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      s.style.setProperty('--mx', x * 100 + '%'); s.style.setProperty('--my', y * 100 + '%');
+      s.style.rotate = `${(y - .5) * -1} ${(x - .5)} 0 ${Math.hypot(x - .5, y - .5) * 9}deg`;
+      $('.screen-in', s).style.boxShadow = `${(.5 - x) * 60}px ${50 + (.5 - y) * 40}px 120px -30px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.12)`;
+    });
+    s.addEventListener('pointerleave', () => { s.style.rotate = ''; $('.screen-in', s).style.boxShadow = ''; });
+  });
+
+  /* ---------- gyro depth on touch (permission behind a tap on iOS) ---------- */
+  if (!fine && !reduce && 'DeviceOrientationEvent' in W) {
+    const start = () => {
+      addEventListener('deviceorientation', e => {
+        if (e.gamma == null) return; const x = clamp(e.gamma / 30, -1, 1) * .5, y = clamp((e.beta - 45) / 30, -1, 1) * .5;
+        W.dispatchEvent(new CustomEvent('cl-gyro', { detail: { x, y } }));
+        $$('.screen').forEach(s => { s.style.rotate = `${-y} ${x} 0 ${Math.hypot(x, y) * 8}deg`; });
+      });
+    };
+    if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+      d.addEventListener('touchend', function once() { d.removeEventListener('touchend', once); DeviceOrientationEvent.requestPermission().then(r => r === 'granted' && start()).catch(() => {}); });
+    } else start();
+  }
+
+  /* ---------- work index: floating preview follows cursor ---------- */
+  const fl = $('.float');
+  if (fl && fine) {
+    const vids = $$('video', fl); let fx = 0, fy = 0, cx = 0, cy = 0, on = false;
+    $$('.windex a').forEach(a => {
+      a.addEventListener('pointerenter', () => { on = true; fl.classList.add('on'); vids.forEach(v => { const m = v.dataset.key === a.dataset.key; v.classList.toggle('on', m); if (m) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); }); });
+      a.addEventListener('pointerleave', () => { on = false; fl.classList.remove('on'); });
+    });
+    addEventListener('pointermove', e => { fx = e.clientX; fy = e.clientY; }, { passive: true });
+    const follow = () => { cx += (fx - cx) * .14; cy += (fy - cy) * .14; fl.style.left = cx + 'px'; fl.style.top = cy + 'px'; requestAnimationFrame(follow); };
+    if (!reduce) follow();
+  }
+
+  /* ---------- how it works: scroll-scrubbed build ---------- */
+  const scrub = $('.scrub');
+  if (scrub) {
+    const stps = $$('.stp', scrub), bars = $$('.progress i', scrub), dev = $('.device', scrub), url = $('.url', scrub), urlT = $('.url-t', scrub), covers = $$('.cover', scrub);
+    const N = stps.length;
+    const apply = p => {
+      const seg = p * N, idx = Math.min(N - 1, Math.floor(seg)), f = seg - idx;
+      stps.forEach((s, i) => s.classList.toggle('on', reduce ? true : i === idx));
+      bars.forEach((b, i) => b.style.setProperty('--f', clamp(seg - i)));
+      // 0: email arrives  1: mock-up assembles  2: watermark sweeps  3: watermark lifts, live
+      dev.style.setProperty('--mc', idx === 0 ? 0 : clamp((seg - 1) * 3));
+      const build = clamp(seg - 1); covers.forEach((c, i) => c.classList.toggle('gone', build > (i + .5) / (covers.length + 1)));
+      dev.style.setProperty('--scroll', (clamp((seg - 1.3) / 1.9) * 100).toFixed(2));
+      dev.style.setProperty('--wm', clamp((seg - 2) * 1.6));
+      dev.style.setProperty('--wmb', seg > 2.3 && seg < 3.2 ? 1 : 0);
+      dev.style.setProperty('--wmo', 1 - clamp((seg - 3.1) * 3));
+      const live = seg > 3.35; url.classList.toggle('live', live);
+      urlT.textContent = live ? 'yourbakery.com' : (seg > 1 ? 'Private preview link' : 'New message');
+      dev.style.setProperty('--ls', live ? 1 : 0);
+    };
+    if (reduce) apply(.999);
+    else { const f = () => { const r = scrub.getBoundingClientRect(); apply(clamp(-r.top / (r.height - innerHeight), 0, .999)); }; addEventListener('scroll', () => requestAnimationFrame(f), { passive: true }); f(); }
+  }
+
+  /* ---------- care plans: tabs + monthly/yearly ---------- */
+  const care = $('.care-ui');
+  if (care) {
+    const tabs = $$('.plan-tab', care), segs = $$('.seg button', care), amt = $('#care-amt', care), per = $('#care-per', care), feats = $$('.feat li', care), name = $('#care-name', care);
+    let plan = 1, yearly = false;
+    const plans = JSON.parse(care.dataset.plans);
+    const render = () => {
+      const p = plans[plan]; tabs.forEach((t, i) => t.setAttribute('aria-selected', i === plan));
+      segs.forEach(b => b.setAttribute('aria-pressed', (b.dataset.y === '1') === yearly));
+      name.textContent = p.name;
+      const to = yearly ? p.yr : p.mo; amt.dataset.count = to; per.textContent = yearly ? 'per year, billed yearly (two months free)' : 'per month, month to month';
+      countUp(amt);
+      feats.forEach(li => { const v = p.f[li.dataset.k]; li.querySelector('b').textContent = v || '—'; li.classList.toggle('off', !v); });
+      $$('.plan-tab .pp', care).forEach((el, i) => el.textContent = '$' + (yearly ? plans[i].yr.toLocaleString('en-US') + '/yr' : plans[i].mo + '/mo'));
+    };
+    tabs.forEach((t, i) => t.addEventListener('click', () => { plan = i; render(); }));
+    segs.forEach(b => b.addEventListener('click', () => { yearly = b.dataset.y === '1'; render(); }));
+    render();
+  }
+
+  /* ---------- start form → mailto ---------- */
+  const form = $('#start-form');
+  if (form) {
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const g = n => (form.elements[n].value || '').trim();
+      const body = `Hi Charles,\n\nI'd like a free mock-up of my website.\n\nBusiness name: ${g('biz')}\nWhat we do: ${g('what')}\nBest way to reach me: ${g('reach')}\nCurrent website (if any): ${g('site') || 'None'}\nAnything else: ${g('more') || '—'}\n\n(I'll attach any photos or a logo to this email.)\n`;
+      const href = `mailto:${CFG.email}?subject=${encodeURIComponent('Free mock-up request: ' + g('biz'))}&body=${encodeURIComponent(body)}`;
+      $('.sent', form.parentElement).classList.add('on');
+      location.href = href;
+    });
+  }
+  $$('[data-mail]').forEach(a => { a.href = 'mailto:' + CFG.email; if (a.dataset.mail === 'text') a.textContent = CFG.email; });
+})();
