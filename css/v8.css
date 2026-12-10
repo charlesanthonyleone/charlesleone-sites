@@ -1,0 +1,17 @@
+/* v8: Qualor v7 fixes. Loaded after v7.css. */
+
+/* ---------- 1. Work: a framed browser plays the clip on hover, lights hang between rows, a cane draws under the row ---------- */
+.float{display:flex;flex-direction:column;aspect-ratio:auto;width:min(40vw,640px);border-radius:10px;background:#15110d;box-shadow:0 40px 80px -20px rgba(0,0,0,.9),0 0 0 1px rgba(243,237,227,.2),0 0 60px -10px rgba(240,215,158,.25)}
+.fl-bar{flex:none;display:flex;align-items:center;gap:6px;padding:9px 12px;background:#26201a}
+.fl-bar i{width:9px;height:9px;border-radius:50%;background:#5a4f42}.fl-bar i:first-child{background:#d8312c}
+.fl-host{margin-left:10px;font-size:12px;color:var(--muted);background:#15110d;border-radius:5px;padding:3px 12px;flex:1;max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl-scr{position:relative;aspect-ratio:16/10;overflow:hidden}
+.windex li.wl{border:0;position:relative;height:46px;pointer-events:none}
+.windex li.wl .lights{position:absolute;left:0;right:0;top:-8px;height:58px;margin:0}
+.windex li:not(.wl){border-bottom:0}
+.windex li:not(.wl) a{position:relative}
+.windex li:not(.wl) a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;border-radius:3px;background:repeating-linear-gradient(-45deg,#d8312c 0 8px,#f4ede1 8px 16px);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+.windex li:not(.wl) a:hover::after,.windex li:not(.wl) a:focus-visible::after{transform:scaleX(1)}
+.windex{border-top:0}
+@media (max-width:900px),(hover:none){ .windex li.wl{height:34px} .windex li.wl .lights{height:44px;top:-6px} .windex li:not(.wl){border-bottom:1px solid var(--line)} .windex li.wl+li{border-top:0} }
+@media (prefers-reduced-motion:reduce){ .windex li:not(.wl) a::after{transition:none} }

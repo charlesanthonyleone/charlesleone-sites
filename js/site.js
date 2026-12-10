@@ -265,7 +265,7 @@
   if (fl && fine) {
     const vids = $$('video', fl); let fx = 0, fy = 0, cx = 0, cy = 0, on = false;
     $$('.windex a').forEach(a => {
-      a.addEventListener('pointerenter', () => { on = true; fl.classList.add('on'); startFollow(); vids.forEach(v => { const m = v.dataset.key === a.dataset.key; v.classList.toggle('on', m); if (m) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); }); });
+      a.addEventListener('pointerenter', () => { on = true; fl.classList.add('on'); startFollow(); const hh = $('.fl-host', fl); if (hh) hh.textContent = a.dataset.host || ''; vids.forEach(v => { const m = v.dataset.key === a.dataset.key; v.classList.toggle('on', m); if (m) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); }); });
       a.addEventListener('pointerleave', () => { on = false; fl.classList.remove('on'); });
     });
     addEventListener('pointermove', e => { fx = e.clientX; fy = e.clientY; if (on) startFollow(); }, { passive: true });
