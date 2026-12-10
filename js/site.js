@@ -6,7 +6,9 @@
   const small = () => innerWidth < 900;
   const $ = (s, el = d) => el.querySelector(s), $$ = (s, el = d) => [...el.querySelectorAll(s)];
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  const CFG = W.SITE_CONFIG || { email: '[CONTACT EMAIL]' };
+  const CFG = W.SITE_CONFIG || { email: '' };
+  const MAIL = String(CFG.email || '').trim();
+  const MAIL_OK = /^[^\s@\[\]]+@[^\s@\[\]]+\.[^\s@\[\]]+$/.test(MAIL);
 
   /* ---------- page curtain transitions ---------- */
   const curtain = $('.curtain');
@@ -308,10 +310,18 @@
       if (!form.reportValidity()) return;
       const g = n => (form.elements[n].value || '').trim();
       const body = `Hi Charles,\n\nI'd like a free mock-up of my website.\n\nBusiness name: ${g('biz')}\nWhat we do: ${g('what')}\nBest way to reach me: ${g('reach')}\nCurrent website (if any): ${g('site') || 'None'}\nAnything else: ${g('more') || '—'}\n\n(I'll attach any photos or a logo to this email.)\n`;
-      const href = `mailto:${CFG.email}?subject=${encodeURIComponent('Free mock-up request: ' + g('biz'))}&body=${encodeURIComponent(body)}`;
-      $('.sent', form.parentElement).classList.add('on');
+      const sent = $('.sent', form.parentElement);
+      if (!MAIL_OK) {
+        sent.textContent = sent.dataset.sentSoon;
+        sent.classList.add('on');
+        return;
+      }
+      const href = `mailto:${MAIL}?subject=${encodeURIComponent('Free mock-up request: ' + g('biz'))}&body=${encodeURIComponent(body)}`;
+      sent.textContent = sent.dataset.sentMail.replace('{email}', MAIL);
+      sent.classList.add('on');
       location.href = href;
     });
   }
-  $$('[data-mail]').forEach(a => { a.href = 'mailto:' + CFG.email; if (a.dataset.mail === 'text') a.textContent = CFG.email; });
+  // If no email is set, the photo note must not promise an email that opens.
+  if (!MAIL_OK) { const n = $('.fnote'); if (n) n.textContent = 'Have photos or a logo? Keep them handy. You\'ll be able to send them along once inquiries open.'; }
 })();
