@@ -397,8 +397,9 @@
           ph.style.transform = `translate3d(0,${(b * W * .30 + (1 - a) * 14).toFixed(1)}px,0) scale(${(s * (.94 + .06 * a)).toFixed(4)})`;
         } else {
           desk.style.transform = `translate3d(${-a * 10 * sgn}%,${-a * 4}%,${-a * 380}px) rotateY(${a * 16 * sgn}deg) scale(${1 - a * .12})`;
-          desk.style.filter = `brightness(${1 - a * .45})`;
-          desk.style.opacity = Math.max(0, 1 - b * 1.6);
+          const dimk = parseFloat(getComputedStyle(q).getPropertyValue('--dimk')); const dk = isNaN(dimk) ? 1 : dimk, fl = parseFloat(getComputedStyle(q).getPropertyValue('--opfloor')) || 0;
+          desk.style.filter = `brightness(${1 - a * .45 * dk})`;
+          desk.style.opacity = Math.max(fl, 1 - b * 1.6);
           let tx = 0, ty = 0, sc = 1;
           if (ph.offsetWidth) { const tw = W * (q.classList.contains("pk-herownhouse") ? .175 : .14), s = tw / ph.offsetWidth; tx = (W * .855 - ph.offsetLeft) * b; ty = (Hs * .9 - ph.offsetHeight * s - ph.offsetTop) * b; sc = 1 + (s - 1) * b; }
           ph.style.transformOrigin = '0 0'; ph.style.opacity = a;

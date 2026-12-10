@@ -142,3 +142,12 @@
 .tier.in.draw .tier-art .la.dash{opacity:.7}
 @media (max-width:900px){ .tier .tier-art{width:min(240px,70%)} .phead7{grid-template-columns:1fr} .asm{justify-self:start;max-width:420px} }
 @media (prefers-reduced-motion:reduce){ .tier.in:not(.draw) .tier-art .la{stroke-dashoffset:0} .tier.in:not(.draw) .tier-art .la.dash{opacity:.7} }
+
+/* ---------- 6. the dark clips: lit edge on the frames, and the IntelOasis pinned frame stays opaque against the dunes ---------- */
+.bw:has(video[data-src*="inteloasis"]),.screen:has(video[data-src*="inteloasis"]),.seq-desk:has(video[data-src*="inteloasis"]),
+.bw:has(video[data-src*="remote-robotics"]),.screen:has(video[data-src*="remote-robotics"]),.seq-desk:has(video[data-src*="remote-robotics"]),
+.bw:has(video[data-src*="leone-university"]),.screen:has(video[data-src*="leone-university"]),.seq-desk:has(video[data-src*="leone-university"]){
+  box-shadow:0 0 0 1px rgba(255,236,205,.42),0 -1px 0 0 rgba(255,255,255,.55),0 0 46px -8px rgba(236,214,170,.38),0 40px 70px -30px rgba(0,0,0,.8)}
+.seq.pk-inteloasis{--dimk:.25;--opfloor:.72}
+.seq.pk-remote-robotics{--dimk:.5}
+.seq.pk-inteloasis .seq-desk{background:#0f0e22}
