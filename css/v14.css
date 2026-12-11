@@ -39,3 +39,6 @@
   html[data-season=winter] .p-hero .p-devices .phone{bottom:-9%}
   html[data-season=winter] .town-hero{left:0;right:0}
 }
+
+/* v15: room above the sticky "Get my free mock-up" bar when the page scrolls to an anchor or a focused element (Qualor v14, Q2) */
+@media (max-width:900px){html{scroll-padding-bottom:calc(75px + env(safe-area-inset-bottom,0px))}}
