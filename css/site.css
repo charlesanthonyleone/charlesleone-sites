@@ -407,7 +407,7 @@ form label{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppe
 form label i{font-style:normal;color:var(--dim);text-transform:none;letter-spacing:0;font-size:14px}
 form input,form textarea{width:100%;background:transparent;border:0;color:var(--paper);font:400 clamp(20px,2vw,26px)/1.4 var(--serif);padding:6px 0 10px;outline:none;min-height:44px}
 form textarea{resize:vertical;min-height:90px}
-form input::placeholder,form textarea::placeholder{color:#6f675d}
+form input::placeholder,form textarea::placeholder{color:#a9b4d2}
 .fnote{margin-top:22px;color:var(--muted);font-size:15px}
 form .btn{margin-top:34px}
 .sent{display:none;margin-top:24px;padding:18px 20px;border-left:3px solid var(--gold);background:#1a1610;color:var(--muted)}

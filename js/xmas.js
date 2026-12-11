@@ -1,6 +1,6 @@
 /* Seasonal layer. SITE_CONFIG.season in js/config.js: 'winter' (Christmas night), 'spring', 'summer', 'fall'.
    Winter = a midnight-blue starfield (star sprites + twinkle ported from IntelOasis / RecordOfLaw / Leone Library's OasisGL sky),
-   layered snowfall, big multicolour C9 string lights, and a snowy painted downtown (img/winter-town*.svg).
+   layered snowfall, big multicolour C9 string lights, and a snowy painted downtown (img/winter-town*.webp).
    Styling lives in css/v12.css; this file only builds the moving parts. */
 (function () {
   'use strict';
@@ -12,6 +12,8 @@
   var me = document.currentScript || document.querySelector('script[src*="xmas.js"]');
   var JS_DIR = me && me.src ? me.src.replace(/[^\/]*$/, '') : 'js/';
   var IMG = JS_DIR.replace(/js\/$/, 'img/');
+
+  function whenLoaded(f) { if (root.classList.contains('loaded')) return f(); var mo = new MutationObserver(function () { if (root.classList.contains('loaded')) { mo.disconnect(); f(); } }); mo.observe(root, { attributes: true, attributeFilter: ['class'] }); }
 
   /* ---------- string lights: classic C9 bulbs (red, green, blue, amber, warm white) on a drooping wire ---------- */
   var KINDS = ['r', 'g', 'b', 'a', 'w'];
@@ -33,17 +35,32 @@
             var u = (i + .5) / per, x = x0 + seg * u, y = top + sag * 4 * u * (1 - u);
             var slope = sag * 4 * (1 - 2 * u) / seg, ang = Math.atan(slope) * 57.3;
             var k = KINDS[(n * 2 + (n % 3 === 0 ? 1 : 0) + s) % 5]; n++;   // interleaved so no two neighbours match
-            html += '<b class="k-' + k + '" style="left:' + x.toFixed(1) + 'px;top:' + (y - 1).toFixed(1) + 'px;--r:' + (ang * .35 + rnd(-4, 4)).toFixed(1) + 'deg;--d:' + (-rnd(0, 7)).toFixed(2) + 's;--t:' + rnd(2.8, 6).toFixed(2) + 's;--sw:' + rnd(4.5, 8).toFixed(2) + 's"><i></i></b>';
+            html += '<b class="k-' + k + '" style="left:' + x.toFixed(1) + 'px;top:' + (y - 1).toFixed(1) + 'px;--r:' + (ang * .35 + rnd(-4, 4)).toFixed(1) + 'deg;--on:' + (.3 + x / W * 1.2).toFixed(2) + 's;--d:' + (-rnd(0, 7)).toFixed(2) + 's;--t:' + rnd(2.8, 6).toFixed(2) + 's;--sw:' + rnd(4.5, 8).toFixed(2) + 's"><i></i></b>';
           }
         }
         box.innerHTML = '<svg aria-hidden="true"><path class="w0" d="' + d + '"/><path class="w1" d="' + d + '"/></svg>' + html;
       }
       build(); var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(build, 200); });
+      if (!reduce && !rule) { box.classList.add('ignite'); whenLoaded(function () { setTimeout(function () { box.classList.remove('ignite'); }, 3200); }); }   // the string switches on left to right once, on load
     });
   }
 
+  /* ---------- camera: a slow parallax drift from the pointer and scroll (desktop, motion allowed). Sky, far town and near town move by different amounts ---------- */
+  var CAM = { mx: 0, my: 0, tx: 0, ty: 0, sy: 0, lx: 9, ly: 9, ls: -1 };
+  if (!reduce && window.matchMedia && matchMedia('(min-width: 901px) and (pointer: fine)').matches) {
+    addEventListener('pointermove', function (e) { CAM.tx = e.clientX / innerWidth * 2 - 1; CAM.ty = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+    document.addEventListener('pointerleave', function () { CAM.tx = CAM.ty = 0; });
+  }
+  function camStep(dt) {
+    var k = 1 - Math.exp(-dt * 2.2); CAM.mx += (CAM.tx - CAM.mx) * k; CAM.my += (CAM.ty - CAM.my) * k;
+    CAM.sy = Math.min(scrollY || 0, innerHeight * 1.2);
+    if (Math.abs(CAM.mx - CAM.lx) < .002 && Math.abs(CAM.my - CAM.ly) < .002 && CAM.sy === CAM.ls) return;
+    CAM.lx = CAM.mx; CAM.ly = CAM.my; CAM.ls = CAM.sy;
+    for (var i = 0; i < liveTowns.length; i++) { var st = liveTowns[i].el.style; st.setProperty('--mx', CAM.mx.toFixed(4)); st.setProperty('--sy', CAM.sy.toFixed(1)); }
+  }
+
   /* ---------- the painted downtown: standing at the foot of every hero, or atop the footer on pages without one.
-     Static art is img/winter-town.svg; the twinkle (tree bulbs, lamps, clock, a few windows) is drawn on a small canvas at ~20fps ---------- */
+     Static art is img/winter-town.webp (pre-rasterised from winter-town.svg so its paint filter never re-renders on scroll, zoom or DPR changes); the twinkle (tree bulbs, lamps, clock, a few windows) is drawn on a small canvas at ~20fps ---------- */
   var liveTowns = [], glowData = null;
   function glowSprites(cols) { return cols.map(function (c) { var k = document.createElement('canvas'); k.width = k.height = 48; var g = k.getContext('2d'), r = g.createRadialGradient(24, 24, 0, 24, 24, 24);
     r.addColorStop(0, c); r.addColorStop(.3, c + '66'); r.addColorStop(1, c + '00'); g.fillStyle = r; g.fillRect(0, 0, 48, 48); return k; }); }
@@ -52,7 +69,7 @@
     function make(host, cls) {
       if (host.querySelector(':scope > .town')) return;
       var t = document.createElement('div'); t.className = 'town ' + cls; t.setAttribute('aria-hidden', 'true');
-      t.innerHTML = '<img class="town-base" src="' + IMG + 'winter-town.svg" alt="" width="1900" height="380" decoding="async"' + (cls === 'town-foot' ? ' loading="lazy"' : '') + '>' + (reduce ? '' : '<canvas class="town-live"></canvas>');
+      t.innerHTML = '<img class="town-base" src="' + IMG + 'winter-town.webp" srcset="' + IMG + 'winter-town-1x.webp 1900w, ' + IMG + 'winter-town.webp 3800w" sizes="100vw" alt="" width="1900" height="380" decoding="async"' + (cls === 'town-foot' ? ' loading="lazy"' : '') + '>' + (reduce ? '' : '<canvas class="town-live"></canvas>');
       host.insertBefore(t, host.firstChild);
       if (!reduce) { var o = { el: t, cv: t.querySelector('canvas'), on: true, w: 0, h: 0 }; liveTowns.push(o);
         if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { o.on = e[0].isIntersecting; }).observe(t); }
@@ -102,7 +119,7 @@
     }
     function draw(t) {
       cx.clearRect(0, 0, W, H); cx.globalCompositeOperation = 'lighter';
-      var px = W * .78, py = -H * .55, rot = t * .0045;
+      var px = W * .78 - CAM.mx * 14, py = -H * .55 - CAM.my * 9 - CAM.sy * .04, rot = t * .0045;
       for (var i = 0; i < stars.length; i++) {
         var s = stars[i], a = s.a + rot, x = px + Math.cos(a) * s.r, y = py + Math.sin(a) * s.r;
         if (x < -20 || x > W + 20 || y < -20 || y > H) continue;
@@ -169,7 +186,7 @@
     if (reduce) { if (sky) sky.still(); back.still(); front.still(); return; }
     frame.k = -1;
     var last = performance.now(), on = true;
-    function frame(ms) { if (!on) return; var dt = Math.min(.05, (ms - last) / 1000); last = ms; var t = ms / 1000; if (sky) sky.draw(t); if (((t * 20) | 0) !== frame.k) { frame.k = (t * 20) | 0; drawTowns(t); } back.draw(t, dt); front.draw(t, dt); requestAnimationFrame(frame); }
+    function frame(ms) { if (!on) return; var dt = Math.min(.05, (ms - last) / 1000); last = ms; var t = ms / 1000; camStep(dt); if (sky) sky.draw(t); if (((t * 20) | 0) !== frame.k) { frame.k = (t * 20) | 0; drawTowns(t); } back.draw(t, dt); front.draw(t, dt); requestAnimationFrame(frame); }
     requestAnimationFrame(frame);
     document.addEventListener('visibilitychange', function () { if (document.hidden) on = false; else if (!on) { on = true; last = performance.now(); requestAnimationFrame(frame); } });
   }
