@@ -9,7 +9,7 @@
   var stage = $('#h5stage');
   if (stage) {
     var vids = $$('.h5-bw video'), imgs = $$('.h5-ph img'), tabs = $$('.h5-tabs button'), host = $('.h5-host'), live = $('.h5-live');
-    var cur = 0, timer = 0, vis = true, DUR = 6500;
+    var cur = 0, timer = 0, vis = true, DUR = 9000;
     tabs.forEach(function (b) { b.style.setProperty('--dur', DUR + 'ms'); });
     var mob = function () { return innerWidth <= 900; };
     function srcOf(v) { return (mob() && v.dataset.srcSm) || v.dataset.src; }

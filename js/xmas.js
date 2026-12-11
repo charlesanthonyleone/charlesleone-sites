@@ -69,7 +69,7 @@
     function make(host, cls) {
       if (host.querySelector(':scope > .town')) return;
       var t = document.createElement('div'); t.className = 'town ' + cls; t.setAttribute('aria-hidden', 'true');
-      t.innerHTML = '<img class="town-base" src="' + IMG + 'winter-town.webp" srcset="' + IMG + 'winter-town-1x.webp 1900w, ' + IMG + 'winter-town.webp 3800w" sizes="100vw" alt="" width="1900" height="380" decoding="async"' + (cls === 'town-foot' ? ' loading="lazy"' : '') + '>' + (reduce ? '' : '<canvas class="town-live"></canvas>');
+      t.innerHTML = '<img class="town-base" src="' + IMG + 'winter-town.webp" srcset="' + IMG + 'winter-town-1x.webp 1900w, ' + IMG + 'winter-town.webp 3800w" sizes="(max-width:900px) 500px, 100vw" alt="" width="1900" height="380" decoding="async"' + (cls === 'town-foot' || (host.classList.contains('h5') && window.matchMedia('(max-width:900px)').matches) ? ' loading="lazy"' : '') + '>' + (reduce ? '' : '<canvas class="town-live"></canvas>');
       host.insertBefore(t, host.firstChild);
       if (!reduce) { var o = { el: t, cv: t.querySelector('canvas'), on: true, w: 0, h: 0 }; liveTowns.push(o);
         if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { o.on = e[0].isIntersecting; }).observe(t); }

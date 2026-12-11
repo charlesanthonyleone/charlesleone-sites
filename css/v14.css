@@ -1,0 +1,41 @@
+/* v14: phone/tablet fixes (≤900px). Visual only: same sections, same order, same motion. Loaded after v12.css.
+   Root causes fixed here:
+   1. Home hero town (.h5-sky) was 40px short of the right edge (width stayed at the content box), leaving a hard cut-off street.
+   2. 3D stacking: the device frames were tilted/pushed in 3D (rotateY up to 24deg, translateZ on the phone inside preserve-3d rigs).
+      On phones (WebKit above all) that sorts the phone behind the browser mockup and swings the browser edge out of the viewport.
+      On ≤900px the devices are laid out flat with explicit z-index, and the phone is sized so it covers a corner, not the page.
+   3. Remote Robotics' browser was pushed 38-85px past the right edge (negative margin meant for the desktop two-column layout).
+   4. At 768 the phone and browser reached into the rooftops: project heroes now keep the same room above the town as desktop. */
+@media (max-width:900px){
+  /* 1. the home town: full bleed */
+  html[data-season=winter] .h5-sky{width:calc(100% + 2 * var(--pad));max-width:none;margin-left:calc(-1 * var(--pad));margin-right:calc(-1 * var(--pad));align-self:center}
+
+  /* 3. retina phones: the town is shown ~750 css px wide on a phone, so the 1900px (1x) art is already 2.5x sharp; never fetch the 3800px file here */
+  html[data-season=winter] .h5-sky{background-image:url(../img/winter-town-1x.webp)}
+  html[data-season=winter] .town-hero::before{background-image:url(../img/winter-town-1x.webp)}
+
+  /* 2. no 3D sorting on small screens: flat devices, phone always above the browser */
+  .h5-stage,.sc-stage,.p-devices,.seq-stage{perspective:none}
+  .h5-rig,.sc-rig,.seq-desk{transform-style:flat}
+  .h5-bw,.sc-rig .bw,.p-dev-screen,.seq-desk{position:relative;z-index:1}
+  .h5-ph,.sc .ph,.p-devices .phone,.seq-phone{z-index:6}
+  .h5-ph,.sc .ph{transform:none}
+  .h5-bw .bw-scr,.sc-rig .bw-scr,.p-dev-screen .screen-in{isolation:isolate;transform:translateZ(0)}
+
+  /* the pinned close-up scene: the phone is a corner of the picture, not half of it */
+  .seq-phone{width:30%;right:-2%}
+
+  /* project heroes: browser flat and inside the viewport, phone on its lower corner */
+  .p-hero .world-inner.p-hero-grid{min-width:0}
+  .p-hero .p-devices{width:100%!important;max-width:100%;min-width:0;margin-left:0!important;margin-right:0!important;margin-bottom:0!important;align-self:stretch}
+  .p-hero .p-dev-screen{width:100%!important;max-width:100%;margin:0!important;transform:rotate(calc(var(--drz,0deg) * .5))!important;transform-origin:50% 100%}
+  .p-hero .p-devices .phone{width:min(22vw,170px)!important;right:1%!important;left:auto!important;bottom:-9%!important;transform:rotate(4deg)}
+  .pk-remote-robotics .p-devices{margin-right:0!important}
+  .p-hero.pk-leone-university .p-devices{margin-bottom:0!important}
+  /* LifeQuest/Tapback frames are portrait-ish recordings: let them use the full width too */
+  .pk-lifequest .p-dev-screen{margin-right:0!important}
+  /* the town below: the same room above the rooftops as on desktop (devices never sit on the roofs) */
+  html[data-season=winter] .p-hero{padding-bottom:calc(max(150px,min(20vw,400px)) * .70 + 52px)}
+  html[data-season=winter] .p-hero .p-devices .phone{bottom:-9%}
+  html[data-season=winter] .town-hero{left:0;right:0}
+}
